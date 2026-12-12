@@ -227,7 +227,7 @@ export function ParallaxFrame({
   children: React.ReactNode;
   className?: string;
   drift?: number;
-  reveal?: "pop" | "clip" | "none";
+  reveal?: "pop" | "clip" | "clip-left" | "clip-right" | "none";
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -254,23 +254,47 @@ export function ParallaxFrame({
             },
           }
         );
-      } else if (reveal === "clip") {
-        gsap.fromTo(
-          el,
-          { clipPath: "inset(14% 0% 0% 0% round 24px)", opacity: 0.45 },
-          {
-            clipPath: "inset(0% 0% 0% 0% round 24px)",
-            opacity: 1,
-            duration: 1.2,
-            ease: "expo.out",
-            clearProps: "clipPath,opacity",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 86%",
-              once: true,
-            },
-          }
-        );
+      } else if (reveal === "clip" || reveal === "clip-left" || reveal === "clip-right") {
+        const fromVars =
+          reveal === "clip-left"
+            ? { clipPath: "inset(0% 100% 0% 0% round 24px)", x: -42, opacity: 0.25 }
+            : reveal === "clip-right"
+              ? { clipPath: "inset(0% 0% 0% 100% round 24px)", x: 42, opacity: 0.25 }
+              : { clipPath: "inset(14% 0% 0% 0% round 24px)", y: 24, opacity: 0.35 };
+
+        gsap.fromTo(el, fromVars, {
+          clipPath: "inset(0% 0% 0% 0% round 24px)",
+          x: 0,
+          y: 0,
+          opacity: 1,
+          duration: 1.15,
+          ease: "power3.out",
+          clearProps: "clipPath,transform,opacity",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
+        });
+
+        const settleTarget = el.querySelector("[data-parallax-settle]");
+        if (settleTarget) {
+          gsap.fromTo(
+            settleTarget,
+            { scale: 1.09 },
+            {
+              scale: 1,
+              duration: 1.35,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+        }
       }
 
       const target = el.querySelector("[data-parallax-media]");

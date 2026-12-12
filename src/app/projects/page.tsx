@@ -1,7 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { CORRIDORS, PROPERTIES } from "@/data/propangel";
@@ -15,10 +18,16 @@ import {
   SplitLinesReveal,
 } from "@/components/MotionPrimitives";
 
+gsap.registerPlugin(ScrollTrigger);
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export default function ProjectsPage() {
   const [filter, setFilter] = useState<"All" | "Residential" | "Commercial">(
     "All"
   );
+  const moreGridRef = useRef<HTMLDivElement>(null);
 
   const detailed = PROPERTIES.filter(
     (p) => p.detail && (filter === "All" || p.type === filter)
@@ -26,6 +35,81 @@ export default function ProjectsPage() {
   const more = PROPERTIES.filter(
     (p) => !p.detail && (filter === "All" || p.type === filter)
   );
+
+  useIsomorphicLayoutEffect(() => {
+    const grid = moreGridRef.current;
+    if (!grid) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>("[data-more-card]", grid);
+      const frames = gsap.utils.toArray<HTMLElement>("[data-more-frame]", grid);
+      const settles = gsap.utils.toArray<HTMLElement>("[data-more-settle]", grid);
+      const medias = gsap.utils.toArray<HTMLElement>("[data-more-media]", grid);
+
+      gsap.set(cards, { opacity: 0, y: 32 });
+      gsap.set(frames, { clipPath: "inset(16% 0% 0% 0% round 20px)" });
+      gsap.set(settles, { scale: 1.1 });
+
+      ScrollTrigger.batch(cards, {
+        start: "top 88%",
+        once: true,
+        onEnter: (batch) => {
+          const batchFrames = batch
+            .map((card) => card.querySelector("[data-more-frame]"))
+            .filter(Boolean);
+          const batchSettles = batch
+            .map((card) => card.querySelector("[data-more-settle]"))
+            .filter(Boolean);
+
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            ease: "power3.out",
+            stagger: 0.09,
+            clearProps: "transform,opacity",
+          });
+
+          gsap.to(batchFrames, {
+            clipPath: "inset(0% 0% 0% 0% round 20px)",
+            duration: 1.05,
+            ease: "expo.out",
+            stagger: 0.09,
+            clearProps: "clipPath",
+          });
+
+          gsap.to(batchSettles, {
+            scale: 1,
+            duration: 1.25,
+            ease: "power3.out",
+            stagger: 0.09,
+            clearProps: "transform",
+          });
+        },
+      });
+
+      medias.forEach((img) => {
+        const triggerEl = img.closest("[data-more-frame]") ?? img.parentElement;
+        gsap.fromTo(
+          img,
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: triggerEl,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      });
+    }, grid);
+
+    return () => ctx.revert();
+  }, [filter]);
 
   return (
     <main className="min-h-screen bg-[#EFEAE2] text-[#141311]">
@@ -91,17 +175,25 @@ export default function ProjectsPage() {
               >
                 <ParallaxFrame
                   drift={7}
-                  reveal="clip"
-                  className="aspect-[5/4] rounded-[24px] bg-[#D9D2C6]"
+                  reveal={idx % 2 === 0 ? "clip-left" : "clip-right"}
+                  className="aspect-[5/4] rounded-[24px] bg-[#D9D2C6] transition-shadow duration-500 group-hover:shadow-[0_24px_54px_-22px_rgba(20,19,17,0.32)]"
                 >
-                  <img
-                    data-parallax-media
-                    src={item.image}
-                    alt={`${item.name} — ${item.location}`}
-                    loading="lazy"
-                    className="h-[114%] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    style={{ marginTop: "-7%" }}
-                  />
+                  <div
+                    data-parallax-settle
+                    className="relative h-full w-full will-change-transform"
+                  >
+                    <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]">
+                      <Image
+                        data-parallax-media
+                        src={item.image}
+                        alt={`${item.name} — ${item.location}`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover will-change-transform"
+                        style={{ transform: "scale(1.14)" }}
+                      />
+                    </div>
+                  </div>
                 </ParallaxFrame>
                 <span className="absolute right-4 top-4 rounded-full border border-white/35 bg-black/35 px-3.5 py-1 text-xs font-medium text-[#FBFAF7] backdrop-blur-md">
                   {item.type}
@@ -170,22 +262,39 @@ export default function ProjectsPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            ref={moreGridRef}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          >
             {more.map((item) => (
               <a
                 key={item.slug}
+                data-more-card
                 href={item.enquireUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group block"
               >
-                <div className="aspect-[3/3.6] overflow-hidden rounded-[20px] bg-[#D9D2C6]">
-                  <img
-                    src={item.image}
-                    alt={`${item.name} — ${item.location}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                <div
+                  data-more-frame
+                  className="relative aspect-[3/3.6] overflow-hidden rounded-[20px] bg-[#D9D2C6] transition-shadow duration-500 group-hover:shadow-[0_20px_46px_-22px_rgba(20,19,17,0.3)]"
+                >
+                  <div
+                    data-more-settle
+                    className="relative h-full w-full will-change-transform"
+                  >
+                    <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
+                      <Image
+                        data-more-media
+                        src={item.image}
+                        alt={`${item.name} — ${item.location}`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover will-change-transform"
+                        style={{ transform: "scale(1.12)" }}
+                      />
+                    </div>
+                  </div>
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-3">
                   <div>

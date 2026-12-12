@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { BRAND, PROPERTIES } from "@/data/propangel";
@@ -44,15 +45,20 @@ export default async function ProjectDetailPage({
           <ParallaxFrame
             drift={7}
             reveal="none"
-            className="absolute inset-0 h-full w-full"
+            className="!absolute inset-0 h-full w-full"
           >
-            <img
-              data-parallax-media
-              src={project.image}
-              alt={`${project.name} — ${project.location}`}
-              className="h-[116%] w-full object-cover object-center"
-              style={{ marginTop: "-8%" }}
-            />
+            <div className="relative h-full w-full">
+              <Image
+                data-parallax-media
+                src={project.image}
+                alt={`${project.name} — ${project.location}`}
+                fill
+                priority
+                sizes="(max-width: 1440px) 100vw, 1440px"
+                className="object-cover object-center will-change-transform"
+                style={{ transform: "scale(1.16)" }}
+              />
+            </div>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/80"
@@ -160,17 +166,25 @@ export default async function ProjectDetailPage({
                 <ParallaxFrame
                   key={`${img}-${i}`}
                   drift={6}
-                  reveal="clip"
-                  className={`rounded-[22px] bg-[#D9D2C6] ${spanClass}`}
+                  reveal={i % 2 === 0 ? "clip-left" : "clip-right"}
+                  className={`group rounded-[22px] bg-[#D9D2C6] transition-shadow duration-500 hover:shadow-[0_24px_54px_-22px_rgba(20,19,17,0.3)] ${spanClass}`}
                 >
-                  <img
-                    data-parallax-media
-                    src={img}
-                    alt={`${project.name} interior view ${i + 1}`}
-                    loading="lazy"
-                    className="h-[114%] w-full object-cover"
-                    style={{ marginTop: "-7%" }}
-                  />
+                  <div
+                    data-parallax-settle
+                    className="relative h-full w-full will-change-transform"
+                  >
+                    <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]">
+                      <Image
+                        data-parallax-media
+                        src={img}
+                        alt={`${project.name} interior view ${i + 1}`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 58vw"
+                        className="object-cover will-change-transform"
+                        style={{ transform: "scale(1.14)" }}
+                      />
+                    </div>
+                  </div>
                 </ParallaxFrame>
               );
             })}
@@ -300,12 +314,28 @@ export default async function ProjectDetailPage({
             href={`/projects/${nextProject.slug}`}
             className="group relative flex min-h-[380px] items-end overflow-hidden rounded-[26px] bg-[#141311] p-8 text-[#FBFAF7] sm:p-12 md:rounded-[32px]"
           >
-            <img
-              src={nextProject.image}
-              alt={nextProject.name}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
+            <ParallaxFrame
+              drift={6}
+              reveal="clip"
+              className="!absolute inset-0 h-full w-full"
+            >
+              <div
+                data-parallax-settle
+                className="relative h-full w-full will-change-transform"
+              >
+                <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]">
+                  <Image
+                    data-parallax-media
+                    src={nextProject.image}
+                    alt={nextProject.name}
+                    fill
+                    sizes="(max-width: 1440px) 100vw, 1440px"
+                    className="object-cover will-change-transform"
+                    style={{ transform: "scale(1.12)" }}
+                  />
+                </div>
+              </div>
+            </ParallaxFrame>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-black/50 transition-colors duration-500 group-hover:bg-black/35"

@@ -138,28 +138,54 @@ export function AboutIntroSection() {
         );
       }
 
-      // Row-by-row photo curtain reveal, inner /lets-scroll parallax, and rule draw
+      // Row-by-row alternating Left -> Right -> Left -> Right /lets-scroll entrance + parallax
       const rows = gsap.utils.toArray<HTMLElement>("[data-about-row]", section);
-      rows.forEach((row) => {
+      rows.forEach((row, idx) => {
         const frame = row.querySelector<HTMLElement>("[data-row-frame]");
+        const settle = row.querySelector<HTMLElement>("[data-row-settle]");
         const media = row.querySelector<HTMLElement>("[data-row-media]");
         const rule = row.querySelector<HTMLElement>("[data-row-rule]");
         const textCol = row.querySelector<HTMLElement>("[data-row-copy]");
 
+        const fromLeft = idx % 2 === 0;
+
         if (frame) {
           gsap.fromTo(
             frame,
-            { clipPath: "inset(14% 0% 14% 0%)", y: 26, opacity: 0.4 },
             {
-              clipPath: "inset(0% 0% 0% 0%)",
-              y: 0,
+              x: fromLeft ? -110 : 110,
+              clipPath: fromLeft
+                ? "inset(0% 100% 0% 0% round 6px)"
+                : "inset(0% 0% 0% 100% round 6px)",
+              opacity: 0.15,
+            },
+            {
+              x: 0,
+              clipPath: "inset(0% 0% 0% 0% round 6px)",
               opacity: 1,
-              duration: 0.95,
-              ease: "power3.out",
+              ease: "none",
               scrollTrigger: {
                 trigger: row,
-                start: "top 86%",
-                once: true,
+                start: "top 95%",
+                end: "top 52%",
+                scrub: 0.7,
+              },
+            }
+          );
+        }
+
+        if (settle) {
+          gsap.fromTo(
+            settle,
+            { scale: 1.1 },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: row,
+                start: "top 95%",
+                end: "top 50%",
+                scrub: 0.7,
               },
             }
           );
@@ -188,11 +214,11 @@ export function AboutIntroSection() {
             { scaleX: 0 },
             {
               scaleX: 1,
-              duration: 0.85,
+              duration: 0.9,
               ease: "power3.out",
               scrollTrigger: {
                 trigger: row,
-                start: "top 84%",
+                start: "top 86%",
                 once: true,
               },
             }
@@ -202,15 +228,16 @@ export function AboutIntroSection() {
         if (textCol) {
           gsap.fromTo(
             textCol,
-            { y: 24, opacity: 0 },
+            { x: fromLeft ? 28 : -28, y: 18, opacity: 0 },
             {
+              x: 0,
               y: 0,
               opacity: 1,
-              duration: 0.8,
+              duration: 0.85,
               ease: "power3.out",
               scrollTrigger: {
                 trigger: row,
-                start: "top 84%",
+                start: "top 86%",
                 once: true,
               },
             }
@@ -341,23 +368,47 @@ export function AboutIntroSection() {
               <article
                 key={stat.label}
                 data-about-row
-                className="grid items-center gap-7 md:grid-cols-12 md:gap-10 lg:gap-14"
+                className="group grid items-center gap-7 md:grid-cols-12 md:gap-10 lg:gap-14"
               >
-                {/* Left Architectural Photography with Curtain Reveal & Inner Scrub Parallax */}
+                {/* Left Architectural Photography with Alternating Left/Right Scrub Reveal & Hover Depth */}
                 <div className="md:col-span-6 lg:col-span-5">
                   <div
                     data-row-frame
-                    className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#D9D2C6] ring-1 ring-[#141311]/10"
+                    className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#D9D2C6] ring-1 ring-[#141311]/10 transition-[box-shadow,ring-color] duration-500 ease-out will-change-transform group-hover:ring-[#9E733B]/45 group-hover:shadow-[0_24px_54px_-22px_rgba(20,19,17,0.34)]"
                   >
-                    <Image
-                      data-row-media
-                      src={detail.image}
-                      alt={detail.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 42vw"
-                      className="object-cover will-change-transform"
-                      style={{ transform: "scale(1.16)" }}
+                    <div
+                      data-row-settle
+                      className="relative h-full w-full will-change-transform"
+                    >
+                      <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
+                        <Image
+                          data-row-media
+                          src={detail.image}
+                          alt={detail.alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 42vw"
+                          className="object-cover will-change-transform"
+                          style={{ transform: "scale(1.16)" }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Subtle warm dark sheen & minimal brass index marker on hover */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141311]/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between translate-y-2 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100"
+                    >
+                      <span className="font-mono-meta rounded-full bg-[#FBFAF7]/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#141311] backdrop-blur-sm">
+                        0{idx + 1} · {stat.label}
+                      </span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#9E733B] text-[#FBFAF7] shadow-sm">
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+                      </span>
+                    </div>
                   </div>
                 </div>
 
@@ -367,26 +418,26 @@ export function AboutIntroSection() {
                   className="flex flex-col gap-3 md:col-span-6 lg:col-span-7"
                 >
                   <div className="flex items-baseline justify-between gap-4">
-                    <strong className="font-display text-[clamp(2.9rem,4.9vw,4.6rem)] font-light leading-none tracking-[-0.04em] text-[#141311]">
+                    <strong className="font-display text-[clamp(2.9rem,4.9vw,4.6rem)] font-light leading-none tracking-[-0.04em] text-[#141311] transition-transform duration-500 ease-out group-hover:translate-x-1">
                       <CountUp
                         value={stat.value}
                         suffix={stat.suffix}
                         format={stat.format}
                       />
                     </strong>
-                    <span className="font-mono-meta text-xs uppercase tracking-[0.16em] text-[#6F6A62]">
+                    <span className="font-mono-meta text-xs uppercase tracking-[0.16em] text-[#6F6A62] transition-colors duration-300 group-hover:text-[#9E733B]">
                       0{idx + 1}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#141311] sm:text-[13px]">
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#141311] transition-colors duration-300 group-hover:text-[#9E733B] sm:text-[13px]">
                       {stat.label}
                     </h3>
                     <span
                       data-row-rule
                       aria-hidden="true"
-                      className="h-px flex-1 origin-left bg-[#141311]/20"
+                      className="h-px flex-1 origin-left bg-[#141311]/20 transition-colors duration-500 group-hover:bg-[#9E733B]/60"
                     />
                   </div>
 

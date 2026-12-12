@@ -68,16 +68,23 @@ function FeaturedConceptCard({ item }: { item: PropertyItem }) {
 
   const cardBody = (
     <>
-      {/* Rounded architectural media frame with Peno Lab top-left pill & bottom-right concave notch */}
-      <div className="relative aspect-[1/1.02] w-full overflow-hidden rounded-[24px] bg-[#D9D2C6]">
-        <Image
-          src={item.image}
-          alt={`${item.name}, ${item.location}`}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="pcard-parallax-img object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] will-change-transform"
-          style={{ transform: "scale(1.12)" }}
-        />
+      {/* Rounded architectural media frame with subtle curtain-in reveal, scrub parallax & hover zoom */}
+      <div
+        data-pcard-frame
+        className="relative aspect-[1/1.02] w-full overflow-hidden rounded-[24px] bg-[#D9D2C6] transition-shadow duration-500 ease-out group-hover:shadow-[0_24px_50px_-24px_rgba(20,19,17,0.3)]"
+      >
+        <div data-pcard-settle className="relative h-full w-full will-change-transform">
+          <div className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
+            <Image
+              src={item.image}
+              alt={`${item.name}, ${item.location}`}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="pcard-parallax-img object-cover will-change-transform"
+              style={{ transform: "scale(1.12)" }}
+            />
+          </div>
+        </div>
 
         {/* Top subtle gradient for status pill legibility */}
         <div
@@ -187,26 +194,54 @@ export function FeaturedPropertiesSection() {
       const cards = gsap.utils.toArray<HTMLElement>(".pcard-reveal", grid);
       const imgs = gsap.utils.toArray<HTMLElement>(".pcard-parallax-img", grid);
 
-      // Peno Lab 06s-14s row-by-row sequential staggered glide reveal
-      gsap.set(cards, { opacity: 0, y: 42, scale: 0.97 });
+      // Staggered card & architectural image curtain-in + scale-settle reveals
+      gsap.set(cards, { opacity: 0, y: 38 });
+      const frames = gsap.utils.toArray<HTMLElement>("[data-pcard-frame]", grid);
+      const settles = gsap.utils.toArray<HTMLElement>("[data-pcard-settle]", grid);
+      gsap.set(frames, { clipPath: "inset(16% 0% 0% 0% round 24px)" });
+      gsap.set(settles, { scale: 1.12 });
+
       ScrollTrigger.batch(cards, {
-        start: "top 86%",
+        start: "top 88%",
         once: true,
         onEnter: (batch) => {
+          const batchFrames = batch
+            .map((card) => card.querySelector("[data-pcard-frame]"))
+            .filter(Boolean);
+          const batchSettles = batch
+            .map((card) => card.querySelector("[data-pcard-settle]"))
+            .filter(Boolean);
+
           gsap.to(batch, {
             opacity: 1,
             y: 0,
-            scale: 1,
-            duration: 0.85,
+            duration: 0.9,
             ease: "power3.out",
-            stagger: 0.11,
+            stagger: 0.1,
             clearProps: "transform,opacity",
+          });
+
+          gsap.to(batchFrames, {
+            clipPath: "inset(0% 0% 0% 0% round 24px)",
+            duration: 1.1,
+            ease: "expo.out",
+            stagger: 0.1,
+            clearProps: "clipPath",
+          });
+
+          gsap.to(batchSettles, {
+            scale: 1,
+            duration: 1.3,
+            ease: "power3.out",
+            stagger: 0.1,
+            clearProps: "transform",
           });
         },
       });
 
       // /lets-scroll continuous scrubbed inner image vertical parallax
       imgs.forEach((img) => {
+        const triggerEl = img.closest("[data-pcard-frame]") ?? img.parentElement;
         gsap.fromTo(
           img,
           { yPercent: -5 },
@@ -214,7 +249,7 @@ export function FeaturedPropertiesSection() {
             yPercent: 5,
             ease: "none",
             scrollTrigger: {
-              trigger: img.parentElement,
+              trigger: triggerEl,
               start: "top bottom",
               end: "bottom top",
               scrub: true,

@@ -138,14 +138,16 @@ export function AboutIntroSection() {
         );
       }
 
-      // Row-by-row alternating Left -> Right -> Left -> Right /lets-scroll entrance + parallax
+      // Row-by-row alternating Left -> Right -> Left -> Right /lets-scroll entrance + text reveals
       const rows = gsap.utils.toArray<HTMLElement>("[data-about-row]", section);
       rows.forEach((row, idx) => {
         const frame = row.querySelector<HTMLElement>("[data-row-frame]");
         const settle = row.querySelector<HTMLElement>("[data-row-settle]");
         const media = row.querySelector<HTMLElement>("[data-row-media]");
+        const statEl = row.querySelector<HTMLElement>("[data-row-stat]");
+        const labelEl = row.querySelector<HTMLElement>("[data-row-label]");
         const rule = row.querySelector<HTMLElement>("[data-row-rule]");
-        const textCol = row.querySelector<HTMLElement>("[data-row-copy]");
+        const words = row.querySelectorAll<HTMLElement>("[data-row-word]");
 
         const fromLeft = idx % 2 === 0;
 
@@ -153,11 +155,11 @@ export function AboutIntroSection() {
           gsap.fromTo(
             frame,
             {
-              x: fromLeft ? -110 : 110,
+              x: fromLeft ? -96 : 96,
               clipPath: fromLeft
                 ? "inset(0% 100% 0% 0% round 6px)"
                 : "inset(0% 0% 0% 100% round 6px)",
-              opacity: 0.15,
+              opacity: 0.2,
             },
             {
               x: 0,
@@ -166,9 +168,9 @@ export function AboutIntroSection() {
               ease: "none",
               scrollTrigger: {
                 trigger: row,
-                start: "top 95%",
-                end: "top 52%",
-                scrub: 0.7,
+                start: "top 96%",
+                end: "top 46%",
+                scrub: 1.0,
               },
             }
           );
@@ -177,15 +179,15 @@ export function AboutIntroSection() {
         if (settle) {
           gsap.fromTo(
             settle,
-            { scale: 1.1 },
+            { scale: 1.09 },
             {
               scale: 1,
               ease: "none",
               scrollTrigger: {
                 trigger: row,
-                start: "top 95%",
-                end: "top 50%",
-                scrub: 0.7,
+                start: "top 96%",
+                end: "top 44%",
+                scrub: 1.0,
               },
             }
           );
@@ -194,9 +196,9 @@ export function AboutIntroSection() {
         if (media) {
           gsap.fromTo(
             media,
-            { yPercent: -7 },
+            { yPercent: -6 },
             {
-              yPercent: 7,
+              yPercent: 6,
               ease: "none",
               scrollTrigger: {
                 trigger: row,
@@ -208,37 +210,74 @@ export function AboutIntroSection() {
           );
         }
 
+        if (statEl) {
+          gsap.fromTo(
+            statEl,
+            { yPercent: 85, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.9,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: row,
+                start: "top 88%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        }
+
+        if (labelEl) {
+          gsap.fromTo(
+            labelEl,
+            { yPercent: 100, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.8,
+              delay: 0.08,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: row,
+                start: "top 88%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        }
+
         if (rule) {
           gsap.fromTo(
             rule,
             { scaleX: 0 },
             {
               scaleX: 1,
-              duration: 0.9,
-              ease: "power3.out",
+              ease: "none",
               scrollTrigger: {
                 trigger: row,
-                start: "top 86%",
-                once: true,
+                start: "top 90%",
+                end: "top 52%",
+                scrub: 0.85,
               },
             }
           );
         }
 
-        if (textCol) {
+        if (words.length > 0) {
           gsap.fromTo(
-            textCol,
-            { x: fromLeft ? 28 : -28, y: 18, opacity: 0 },
+            words,
+            { opacity: 0.16, y: 10 },
             {
-              x: 0,
-              y: 0,
               opacity: 1,
-              duration: 0.85,
-              ease: "power3.out",
+              y: 0,
+              ease: "none",
+              stagger: 0.06,
               scrollTrigger: {
                 trigger: row,
-                start: "top 86%",
-                once: true,
+                start: "top 88%",
+                end: "top 48%",
+                scrub: 0.85,
               },
             }
           );
@@ -393,47 +432,43 @@ export function AboutIntroSection() {
                       </div>
                     </div>
 
-                    {/* Subtle warm dark sheen & minimal brass index marker on hover */}
+                    {/* Subtle soft vignette on hover without overlay tags */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141311]/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141311]/20 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between translate-y-2 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100"
-                    >
-                      <span className="font-mono-meta rounded-full bg-[#FBFAF7]/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#141311] backdrop-blur-sm">
-                        0{idx + 1} · {stat.label}
-                      </span>
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#9E733B] text-[#FBFAF7] shadow-sm">
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} />
-                      </span>
-                    </div>
                   </div>
                 </div>
 
-                {/* Right Stat Figure, Expanding Rule & Concise Copy */}
-                <div
-                  data-row-copy
-                  className="flex flex-col gap-3 md:col-span-6 lg:col-span-7"
-                >
+                {/* Right Stat Figure, Expanding Rule & Word-by-Word Scroll Reveal */}
+                <div className="flex flex-col gap-3 md:col-span-6 lg:col-span-7">
                   <div className="flex items-baseline justify-between gap-4">
-                    <strong className="font-display text-[clamp(2.9rem,4.9vw,4.6rem)] font-light leading-none tracking-[-0.04em] text-[#141311] transition-transform duration-500 ease-out group-hover:translate-x-1">
-                      <CountUp
-                        value={stat.value}
-                        suffix={stat.suffix}
-                        format={stat.format}
-                      />
-                    </strong>
+                    <div className="overflow-hidden">
+                      <strong
+                        data-row-stat
+                        className="font-display block text-[clamp(2.9rem,4.9vw,4.6rem)] font-light leading-none tracking-[-0.04em] text-[#141311] will-change-transform transition-transform duration-500 ease-out group-hover:translate-x-1"
+                      >
+                        <CountUp
+                          value={stat.value}
+                          suffix={stat.suffix}
+                          format={stat.format}
+                        />
+                      </strong>
+                    </div>
                     <span className="font-mono-meta text-xs uppercase tracking-[0.16em] text-[#6F6A62] transition-colors duration-300 group-hover:text-[#9E733B]">
                       0{idx + 1}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#141311] transition-colors duration-300 group-hover:text-[#9E733B] sm:text-[13px]">
-                      {stat.label}
-                    </h3>
+                    <div className="overflow-hidden">
+                      <h3
+                        data-row-label
+                        className="text-xs font-semibold uppercase tracking-[0.16em] text-[#141311] will-change-transform transition-colors duration-300 group-hover:text-[#9E733B] sm:text-[13px]"
+                      >
+                        {stat.label}
+                      </h3>
+                    </div>
                     <span
                       data-row-rule
                       aria-hidden="true"
@@ -442,7 +477,17 @@ export function AboutIntroSection() {
                   </div>
 
                   <p className="max-w-lg text-[15px] leading-[1.65] text-[#5C574F]">
-                    {detail.description}
+                    {detail.description.split(" ").map((word, wIdx, arr) => (
+                      <React.Fragment key={`${word}-${wIdx}`}>
+                        <span
+                          data-row-word
+                          className="inline-block will-change-transform"
+                        >
+                          {word}
+                        </span>
+                        {wIdx < arr.length - 1 ? " " : ""}
+                      </React.Fragment>
+                    ))}
                   </p>
                 </div>
               </article>

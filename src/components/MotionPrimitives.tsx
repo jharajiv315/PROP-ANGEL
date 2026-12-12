@@ -401,31 +401,49 @@ export function CountUp({
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const formatNum = (n: number) =>
+      format ? Math.round(n).toLocaleString("en-IN") : String(Math.round(n));
+
+    el.textContent = "0";
     const state = { v: 0 };
+    let tween: gsap.core.Tween | null = null;
+
     const ctx = gsap.context(() => {
-      gsap.to(state, {
-        v: value,
-        duration: 1.9,
-        ease: "power2.out",
-        onUpdate: () => {
-          const rounded = Math.round(state.v);
-          el.textContent = format
-            ? rounded.toLocaleString("en-IN")
-            : String(rounded);
-        },
-        scrollTrigger: {
-          trigger: el,
-          start: "top 90%",
-          once: true,
+      const playCount = () => {
+        tween?.kill();
+        state.v = 0;
+        el.textContent = "0";
+        tween = gsap.to(state, {
+          v: value,
+          duration: 1.85,
+          ease: "power3.out",
+          onUpdate: () => {
+            el.textContent = formatNum(state.v);
+          },
+        });
+      };
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: "top 88%",
+        onEnter: playCount,
+        onEnterBack: playCount,
+        onLeaveBack: () => {
+          tween?.kill();
+          state.v = 0;
+          el.textContent = "0";
         },
       });
     }, el);
 
-    return () => ctx.revert();
+    return () => {
+      tween?.kill();
+      ctx.revert();
+    };
   }, [value, format]);
 
   return (
-    <span className={className}>
+    <span className={`tabular-nums ${className}`}>
       <span ref={numRef}>
         {format ? value.toLocaleString("en-IN") : value}
       </span>

@@ -156,6 +156,7 @@ body {
   --btn-r: 150%;
   position: relative;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
@@ -181,6 +182,7 @@ body {
   position: relative;
   z-index: 1;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.55rem;
 }

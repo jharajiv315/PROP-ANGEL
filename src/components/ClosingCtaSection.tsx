@@ -58,16 +58,17 @@ export function ClosingCtaSection() {
           />
         </ParallaxFrame>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-8 px-5 pb-[10vh] sm:px-8 md:flex-row md:items-end lg:px-12">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-8 px-5 pb-[10vh] sm:px-8 lg:flex-row lg:items-end lg:px-12">
           <SplitLinesReveal
             text="Verified addresses across Mira Road and Mumbai."
             as="h2"
-            className="font-display max-w-[15ch] text-[clamp(2.4rem,6.5vw,6.4rem)] font-extralight leading-[0.95] tracking-[-0.05em] text-[#FBFAF7]"
+            className="font-display min-w-0 max-w-[14ch] text-[clamp(2.4rem,6vw,6.2rem)] font-extralight leading-[0.95] tracking-[-0.05em] text-[#FBFAF7]"
           />
           <MagneticButton
             href={whatsappUrl(DEFAULT_WHATSAPP_MSG)}
             variant="light"
             size="lg"
+            className="self-start shrink-0 lg:self-end"
           >
             Book a site visit
           </MagneticButton>

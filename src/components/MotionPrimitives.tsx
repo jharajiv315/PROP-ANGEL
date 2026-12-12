@@ -529,7 +529,7 @@ export function MagneticButton({
           ? "h-10 px-5 rounded-full text-[13px] font-medium"
           : "h-12 px-6 rounded-full text-[14px] font-medium";
 
-  const sharedClasses = `pa-btn group ${baseStyles[variant]} ${sizeStyles} ${className}`;
+  const sharedClasses = `pa-btn group shrink-0 ${baseStyles[variant]} ${sizeStyles} ${className}`;
 
   const inner = (
     <>

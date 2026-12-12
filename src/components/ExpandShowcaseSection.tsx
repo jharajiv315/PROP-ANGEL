@@ -1,0 +1,129 @@
+"use client";
+
+import React, { useEffect, useLayoutEffect, useRef } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+export function ExpandShowcaseSection() {
+  const wrapRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const word1Ref = useRef<HTMLSpanElement>(null);
+  const word2Ref = useRef<HTMLSpanElement>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const frame = frameRef.current;
+    const img = imgRef.current;
+    if (!wrap || !frame || !img) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        frame,
+        { clipPath: "inset(14% 16% 14% 16% round 32px)" },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 0px)",
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top 85%",
+            end: "top top",
+            scrub: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        img,
+        { scale: 1.26 },
+        {
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
+
+      if (word1Ref.current) {
+        gsap.to(word1Ref.current, {
+          y: () => -0.14 * window.innerHeight * 0.5,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      }
+
+      if (word2Ref.current) {
+        gsap.to(word2Ref.current, {
+          y: () => -0.04 * window.innerHeight * 0.5,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      }
+    }, wrap);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section ref={wrapRef} className="relative h-[115vh] w-full">
+      <div
+        ref={frameRef}
+        className="sticky top-0 h-[100vh] w-full overflow-hidden bg-[#141311]"
+      >
+        <Image
+          ref={imgRef}
+          src="/images/interior-living.jpg"
+          alt="Sunlit architectural living room with full-height glazing"
+          fill
+          sizes="100vw"
+          className="object-cover object-center will-change-transform"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-black/15 to-black/65"
+        />
+
+        <div className="absolute inset-x-5 bottom-[12vh] z-10 mx-auto flex max-w-[1440px] flex-col justify-between gap-6 text-[#FBFAF7] sm:inset-x-8 md:flex-row md:items-end md:px-4">
+          <h2 className="font-display text-[clamp(3.2rem,14vw,13rem)] font-extralight leading-[0.86] tracking-[-0.06em]">
+            <span ref={word1Ref} className="block will-change-transform">
+              mira road
+            </span>
+            <span
+              ref={word2Ref}
+              className="block pl-[0.55em] will-change-transform"
+            >
+              mumbai
+            </span>
+          </h2>
+          <p className="max-w-[290px] text-[15px] leading-relaxed text-[#FBFAF7]/85">
+            Residential towers and commercial addresses verified for title
+            clarity, connectivity, and long-term value.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

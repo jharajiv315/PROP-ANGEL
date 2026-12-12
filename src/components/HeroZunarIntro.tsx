@@ -1,0 +1,497 @@
+"use client";
+
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Navbar } from "@/components/Navbar";
+import { MagneticButton } from "@/components/MotionPrimitives";
+import { useSmoothScroll } from "@/components/SmoothScrollProvider";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+// Plays Zunar portal intro on fresh load/refresh; instantaneous on internal SPA back-navigation
+let hasPlayedIntroThisSession = false;
+
+const WORDMARK = "PROPANGEL";
+
+export function HeroZunarIntro() {
+  const { stopScroll, startScroll, scrollTo } = useSmoothScroll();
+  const heroRef = useRef<HTMLElement>(null);
+  const portalRef = useRef<HTMLDivElement>(null);
+  const loaderRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const flash1Ref = useRef<HTMLDivElement>(null);
+  const flash2Ref = useRef<HTMLDivElement>(null);
+  const flash3Ref = useRef<HTMLDivElement>(null);
+  const wordWrapRef = useRef<HTMLDivElement>(null);
+  const depthRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const [introDone, setIntroDone] = useState(hasPlayedIntroThisSession);
+
+  useIsomorphicLayoutEffect(() => {
+    const hero = heroRef.current;
+    const portal = portalRef.current;
+    const loader = loaderRef.current;
+    const nav = navRef.current;
+    const wordWrap = wordWrapRef.current;
+    const depth = depthRef.current;
+    const stage = stageRef.current;
+    if (!hero || !portal || !wordWrap || !depth || !stage) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const wordChars = gsap.utils.toArray<HTMLElement>(".hero-word-char", hero);
+    const buildingEl = hero.querySelector<HTMLElement>(".hero-building");
+    const tagEl = hero.querySelector<HTMLElement>(".hero-tag");
+    const sideItems = gsap.utils.toArray<HTMLElement>(".hero-side-item", hero);
+    const glowEl = hero.querySelector<HTMLElement>(".hero-glow");
+
+    let removePointer = () => {};
+
+    const bindScrollAndPointerParallax = () => {
+      if (prefersReduced) return;
+
+      // Continuous /lets-scroll scrubbed multi-layer depth parallax
+      const scrollTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      scrollTl
+        .to(wordWrap, { yPercent: 60, ease: "none" }, 0)
+        .to(
+          wordChars,
+          {
+            x: (i: number) => (i - (wordChars.length - 1) / 2) * 16,
+            opacity: 0.18,
+            ease: "none",
+          },
+          0
+        )
+        .to(stage, { yPercent: -13, scale: 1.06, ease: "none" }, 0);
+
+      if (tagEl) {
+        scrollTl.to(tagEl, { yPercent: -140, opacity: 0, ease: "none" }, 0);
+      }
+      if (sideItems.length) {
+        scrollTl.to(sideItems, { y: -110, opacity: 0, ease: "none" }, 0);
+      }
+      if (glowEl) {
+        scrollTl.to(glowEl, { yPercent: 25, opacity: 0, ease: "none" }, 0);
+      }
+
+      // Desktop subtle spatial mouse-depth parallax (tower foreground vs wordmark background)
+      if (window.matchMedia("(pointer: fine)").matches) {
+        const dx = gsap.quickTo(depth, "x", { duration: 1.15, ease: "power3.out" });
+        const dy = gsap.quickTo(depth, "y", { duration: 1.15, ease: "power3.out" });
+        const wx = gsap.quickTo(wordWrap, "x", {
+          duration: 1.35,
+          ease: "power3.out",
+        });
+
+        const onPointerMove = (e: PointerEvent) => {
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          dx(nx * 24);
+          dy(ny * 10);
+          wx(nx * -14);
+        };
+
+        window.addEventListener("pointermove", onPointerMove, { passive: true });
+        removePointer = () =>
+          window.removeEventListener("pointermove", onPointerMove);
+      }
+    };
+
+    if (prefersReduced || hasPlayedIntroThisSession) {
+      hasPlayedIntroThisSession = true;
+      setIntroDone(true);
+      if (loader) gsap.set(loader, { display: "none" });
+      gsap.set([flash1Ref.current, flash2Ref.current, flash3Ref.current], {
+        display: "none",
+      });
+      gsap.set(portal, { clearProps: "all" });
+      startScroll();
+
+      const ctx = gsap.context(() => {
+        bindScrollAndPointerParallax();
+      }, hero);
+      return () => {
+        removePointer();
+        ctx.revert();
+      };
+    }
+
+    const ctx = gsap.context(() => {
+      const glyphs = loader
+        ? gsap.utils.toArray<HTMLElement>(".hero-glyph", loader)
+        : [];
+      const flashes = [
+        flash1Ref.current,
+        flash2Ref.current,
+        flash3Ref.current,
+      ].filter(Boolean) as HTMLElement[];
+      const loaderWords = loader
+        ? gsap.utils.toArray<HTMLElement>(".hero-word", loader)
+        : [];
+
+      const targetRect = portal.getBoundingClientRect();
+      const styles = getComputedStyle(hero);
+      const loaderH = parseFloat(styles.getPropertyValue("--loader-h")) || 144;
+      const loaderOpen =
+        parseFloat(styles.getPropertyValue("--loader-open")) || 260;
+      const wordFontSize = loaderWords[0]
+        ? parseFloat(getComputedStyle(loaderWords[0]).fontSize)
+        : 160;
+      const wordGapOpen = loaderOpen + wordFontSize * 0.14;
+      const fullSpread = hero.clientWidth * 1.15;
+      const wordWidths = loaderWords.map((w) => w.getBoundingClientRect().width);
+      const xBias = ((wordWidths[0] ?? 0) - (wordWidths[1] ?? 0)) / 2;
+
+      if (loader) gsap.set(loader, { display: "flex" });
+      gsap.set(glyphs, { yPercent: 108 });
+      gsap.set(flashes, { display: "block", opacity: 1 });
+      gsap.set(wordChars, { yPercent: 112 });
+      if (buildingEl) gsap.set(buildingEl, { yPercent: 26, opacity: 0 });
+      if (tagEl) gsap.set(tagEl, { y: 20, opacity: 0 });
+      gsap.set(sideItems, { y: 22, opacity: 0 });
+      if (nav) gsap.set(nav, { opacity: 0, y: -12 });
+      gsap.set(hero, { "--loader-word": "0px" });
+
+      gsap.set(portal, {
+        position: "absolute",
+        left: "50%",
+        top: "50%",
+        right: "auto",
+        bottom: "auto",
+        width: 0,
+        height: loaderH,
+        xPercent: -50,
+        yPercent: -50,
+        x: xBias,
+        borderRadius: "10px",
+      });
+
+      stopScroll();
+
+      const tl = gsap.timeline({
+        defaults: { ease: "power4.out" },
+        onComplete: () => {
+          hasPlayedIntroThisSession = true;
+          setIntroDone(true);
+        },
+      });
+
+      // 1. Zunar-exact PROP ANGEL characters slide up from mask
+      tl.to(
+        glyphs,
+        {
+          yPercent: 0,
+          duration: 0.6,
+          ease: "power3.inOut",
+          stagger: 0.03,
+        },
+        0.06
+      );
+
+      // 2. Center portal slit opens horizontally between PROP and ANGEL
+      tl.to(
+        portal,
+        { width: loaderOpen, duration: 0.54, ease: "power1.inOut" },
+        0.65
+      );
+      tl.to(
+        hero,
+        {
+          "--loader-word": `${wordGapOpen}px`,
+          duration: 0.54,
+          ease: "power1.inOut",
+        },
+        0.65
+      );
+
+      // 3. Three curated architectural flashes play inside the expanding portal
+      flashes.forEach((f, idx) => {
+        tl.to(
+          f,
+          { opacity: 0, duration: 0.16, ease: "power1.out" },
+          1.22 + idx * 0.22
+        );
+      });
+
+      // 4. Portal expands smoothly to fill the warm architectural studio canvas while PROP & ANGEL exit
+      tl.to(
+        portal,
+        {
+          width: targetRect.width,
+          height: targetRect.height,
+          x: 0,
+          borderRadius: "0px",
+          duration: 1.0,
+          ease: "power3.inOut",
+        },
+        1.88
+      );
+      tl.to(
+        hero,
+        {
+          "--loader-word": `${fullSpread}px`,
+          duration: 1.0,
+          ease: "power3.inOut",
+        },
+        1.88
+      );
+
+      // 5. Unlock scroll and settle container geometry
+      tl.add(() => {
+        gsap.set(portal, {
+          clearProps:
+            "position,left,top,right,bottom,width,height,transform,borderRadius",
+        });
+        if (loader) gsap.set(loader, { display: "none" });
+        gsap.set(flashes, { display: "none" });
+        startScroll();
+      }, 2.88);
+
+      // 6. Reveal PropAngel wordmark behind + rising cutout tower + nav + side facts
+      if (nav) {
+        tl.to(nav, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 2.68);
+      }
+      tl.to(
+        wordChars,
+        { yPercent: 0, duration: 1.25, stagger: 0.04, ease: "expo.out" },
+        2.72
+      );
+      if (buildingEl) {
+        tl.to(
+          buildingEl,
+          { yPercent: 0, opacity: 1, duration: 1.45, ease: "expo.out" },
+          2.84
+        );
+      }
+      if (tagEl) {
+        tl.to(tagEl, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 2.95);
+      }
+      tl.to(
+        sideItems,
+        { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: "power3.out" },
+        3.05
+      );
+
+      bindScrollAndPointerParallax();
+    }, hero);
+
+    return () => {
+      removePointer();
+      ctx.revert();
+      startScroll();
+    };
+  }, [startScroll, stopScroll]);
+
+  return (
+    <section
+      ref={heroRef}
+      id="top"
+      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-gradient-to-b from-[#F7F4EF] to-[#EFEAE2]"
+    >
+      <Navbar variant="hero-light" navRef={navRef} />
+
+      {/* Expanding portal container that becomes the clean architectural hero canvas */}
+      <div
+        ref={portalRef}
+        className="absolute inset-0 z-10 overflow-hidden bg-gradient-to-b from-[#F7F4EF] to-[#EFEAE2]"
+      >
+        {/* Intro flash photographs visible only during portal opening */}
+        <div
+          ref={flash1Ref}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-40"
+        >
+          <Image
+            src="/images/flash-1.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div
+          ref={flash2Ref}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-30"
+        >
+          <Image
+            src="/images/flash-2.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div
+          ref={flash3Ref}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20"
+        >
+          <Image
+            src="/images/flash-3.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+
+        {/* Settled PropAngel Architectural Hero Stage */}
+        <div className="relative mx-auto h-full w-full max-w-[1440px] px-5 pb-8 pt-24 sm:px-8 sm:pt-28 md:px-12">
+          {/* Top tagline */}
+          <p className="hero-tag relative z-10 text-center font-display text-[clamp(1rem,1.9vw,1.65rem)] font-light tracking-[-0.015em] text-[#2B2926]">
+            Premium residential &amp; commercial towers · Mira Road, Mumbai
+          </p>
+
+          {/* Giant PROPANGEL architectural wordmark behind the tower cutout */}
+          <div ref={wordWrapRef} className="relative z-10 mt-2 will-change-transform">
+            <h1
+              aria-label="PropAngel"
+              className="font-display flex justify-center overflow-hidden py-[0.04em] text-[clamp(2.35rem,12.6vw,13.5rem)] font-normal leading-[0.9] tracking-[-0.045em] text-[#141311] select-none"
+            >
+              {WORDMARK.split("").map((ch, idx) => (
+                <span
+                  key={idx}
+                  aria-hidden="true"
+                  className="hero-word-char inline-block"
+                >
+                  {ch}
+                </span>
+              ))}
+            </h1>
+          </div>
+
+          {/* Warm champagne ambient glow behind the building (softly contained above bottom edge) */}
+          <span
+            aria-hidden="true"
+            className="hero-glow pointer-events-none absolute bottom-[14%] left-1/2 z-0 h-[54vh] w-[68vw] -translate-x-1/2 rounded-full"
+            style={{
+              background:
+                "radial-gradient(closest-side, rgba(216,190,150,0.38) 0%, rgba(216,190,150,0.14) 52%, rgba(216,190,150,0) 100%)",
+            }}
+          />
+
+          {/* Foreground Cutout Building Layer (softly masked & blended into #EFEAE2 at base) */}
+          <div
+            ref={stageRef}
+            className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center will-change-transform"
+          >
+            <div
+              ref={depthRef}
+              className="relative flex justify-center"
+              style={{
+                maskImage:
+                  "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 68%, rgba(0,0,0,0.5) 86%, rgba(0,0,0,0) 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 68%, rgba(0,0,0,0.5) 86%, rgba(0,0,0,0) 100%)",
+              }}
+            >
+              <Image
+                src="/images/hero-building.webp"
+                alt="Modern residential tower with white stone cladding, charcoal brick facade, and cantilevered glass balconies"
+                width={669}
+                height={880}
+                priority
+                className="hero-building relative block h-[min(64vh,105vw)] w-auto max-w-none select-none object-contain drop-shadow-[0_24px_34px_rgba(32,24,14,0.16)] sm:h-[min(71vh,70vw)]"
+              />
+            </div>
+          </div>
+
+          {/* Smooth atmospheric #EFEAE2 mist fade across the bottom of the hero on all viewports */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-25 h-36 sm:h-48"
+            style={{
+              background:
+                "linear-gradient(to top, #EFEAE2 0%, rgba(239,234,226,0.88) 28%, rgba(239,234,226,0.35) 65%, rgba(239,234,226,0) 100%)",
+            }}
+          />
+
+          {/* Bottom-Left Editorial Copy + CTA */}
+          <div className="absolute bottom-6 left-5 right-5 z-30 flex flex-col items-center text-center md:bottom-12 md:left-12 md:right-auto md:max-w-[280px] md:items-start md:text-left">
+            <p className="hero-side-item mb-5 hidden text-[15px] leading-relaxed text-[#2B2926] md:block">
+              MahaRERA-registered advisory led by Pardeep Madhyani. Buy, sell,
+              rent, and invest across Mumbai.
+            </p>
+            <div className="hero-side-item">
+              <MagneticButton to="/projects" variant="dark" size="md">
+                Explore projects
+              </MagneticButton>
+            </div>
+          </div>
+
+          {/* Bottom-Right Facts & Smooth Scroll Cue */}
+          <div className="absolute bottom-6 right-5 z-30 hidden flex-col items-end gap-4 sm:bottom-10 sm:right-8 md:bottom-12 md:right-12 md:flex">
+            <ul className="hero-side-item flex items-center text-[13px] font-medium text-[#2B2926]">
+              <li>MahaRERA A51700042696</li>
+              <li className="before:mx-3.5 before:inline-block before:h-3 before:w-[1px] before:bg-current before:opacity-30 before:align-middle before:content-['']">
+                15+ Years
+              </li>
+              <li className="before:mx-3.5 before:inline-block before:h-3 before:w-[1px] before:bg-current before:opacity-30 before:align-middle before:content-['']">
+                3,200+ Brokers
+              </li>
+            </ul>
+            <button
+              type="button"
+              onClick={() => scrollTo("#intro", -12)}
+              className="hero-side-item group inline-flex cursor-pointer items-center gap-3 border-b border-[#141311]/70 pb-1 text-[13px] font-medium text-[#141311] transition-colors hover:border-[#9E733B] hover:text-[#9E733B]"
+            >
+              <span>Scroll to discover</span>
+              <span
+                aria-hidden="true"
+                className="relative h-3.5 w-[1px] overflow-hidden bg-[#141311]/25"
+              >
+                <span className="absolute inset-x-0 top-0 h-2 animate-bounce bg-[#9E733B]" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Zunar Exact Center-Split Brand Intro Overlay: PROP [portal] ANGEL */}
+      {!introDone && (
+        <div
+          ref={loaderRef}
+          aria-hidden="true"
+          className="hero-loader font-display uppercase tracking-[-0.045em] text-[clamp(2.5rem,11vw,9.5rem)] font-normal leading-none"
+        >
+          <span className="hero-word">
+            {"PROP".split("").map((ch, i) => (
+              <span key={`p-${i}`} className="hero-glyph">
+                {ch}
+              </span>
+            ))}
+          </span>
+          <span className="hero-gap" />
+          <span className="hero-word">
+            {"ANGEL".split("").map((ch, i) => (
+              <span key={`a-${i}`} className="hero-glyph">
+                {ch}
+              </span>
+            ))}
+          </span>
+        </div>
+      )}
+    </section>
+  );
+}

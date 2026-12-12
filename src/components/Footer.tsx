@@ -1,0 +1,213 @@
+"use client";
+
+import React, { useEffect, useLayoutEffect, useRef } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight } from "lucide-react";
+import {
+  BRAND,
+  CORRIDORS,
+  DEFAULT_WHATSAPP_MSG,
+  whatsappUrl,
+} from "@/data/propangel";
+import { BrandMark } from "@/components/Navbar";
+import { MagneticButton } from "@/components/MotionPrimitives";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+const FOOTER_CELLS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects" },
+  { label: "The Palace Gold", href: "/projects/the-palace-gold" },
+  { label: "JP Connect", href: "/projects/jp-connect" },
+  { label: "Contact", href: "/contact" },
+];
+
+export function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
+  const wordRef = useRef<HTMLDivElement>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const footer = footerRef.current;
+    const word = wordRef.current;
+    if (!footer || !word) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const chars = word.querySelectorAll("[data-footer-char]");
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        chars,
+        { yPercent: 100 },
+        {
+          yPercent: 0,
+          ease: "none",
+          stagger: 0.035,
+          scrollTrigger: {
+            trigger: word,
+            start: "top bottom",
+            end: "bottom bottom",
+            scrub: 0.5,
+          },
+        }
+      );
+    }, footer);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <footer
+      ref={footerRef}
+      className="w-full overflow-hidden bg-[#121110] pt-20 text-[#EFEAE2] md:pt-28"
+    >
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        {/* Top Conversion CTA Block */}
+        <div className="pb-14 md:pb-20">
+          <p className="mb-4 text-sm text-[#EFEAE2]/72">
+            Ready to take the next step in Mumbai real estate?
+          </p>
+          <h2 className="font-display max-w-[14ch] text-[clamp(2.35rem,5.8vw,5.4rem)] font-light leading-[0.98] tracking-[-0.045em] text-[#EFEAE2]">
+            Let’s find the address you’ll call home.
+          </h2>
+          <div className="mt-9 flex flex-wrap items-center gap-6">
+            <MagneticButton
+              href={whatsappUrl(DEFAULT_WHATSAPP_MSG)}
+              variant="light"
+              size="lg"
+            >
+              Chat on WhatsApp
+            </MagneticButton>
+            <a
+              href={BRAND.phoneHref}
+              className="font-display inline-flex min-h-[44px] items-center border-b border-white/25 text-xl tracking-[-0.02em] text-[#EFEAE2] transition-colors hover:border-[#E5C69B] hover:text-[#E5C69B] sm:text-2xl"
+            >
+              {BRAND.phoneDisplay}
+            </a>
+          </div>
+        </div>
+
+        {/* Interactive Zunar Dashed-Grid Quick Navigation */}
+        <nav aria-label="Footer navigation" className="pb-14">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {FOOTER_CELLS.map((cell) => (
+              <li key={cell.href} className="footer-cell">
+                <Link
+                  href={cell.href}
+                  className="footer-cell__link font-mono-meta text-xs uppercase tracking-[0.14em]"
+                >
+                  <span className="footer-cell__label">{cell.label}</span>
+                </Link>
+                <ArrowUpRight
+                  className="footer-cell__arrow h-3.5 w-3.5"
+                  aria-hidden="true"
+                />
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Clean 4-Column Structured Information Grid */}
+        <div className="grid gap-10 border-t border-white/14 py-12 sm:grid-cols-2 lg:grid-cols-[0.9fr_1.3fr_1fr_1fr]">
+          <div className="flex flex-col justify-between gap-4">
+            <Link
+              href="/"
+              aria-label="PropAngel home"
+              className="inline-flex min-h-[44px] items-center"
+            >
+              <BrandMark light />
+            </Link>
+            <p className="text-[13px] leading-relaxed text-[#EFEAE2]/72">
+              {BRAND.legalLine}
+              <span className="font-mono-meta mt-2 block text-[11px] uppercase tracking-[0.08em] text-[#E5C69B]">
+                MahaRERA · {BRAND.rera}
+              </span>
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-mono-meta mb-4 text-[11px] uppercase tracking-[0.16em] text-[#EFEAE2]/68">
+              Office
+            </h3>
+            <a
+              href={BRAND.mapsLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block py-1 text-[15px] leading-relaxed text-[#EFEAE2]/90 transition-colors hover:text-[#E5C69B]"
+            >
+              {BRAND.address}
+            </a>
+          </div>
+
+          <div>
+            <h3 className="font-mono-meta mb-4 text-[11px] uppercase tracking-[0.16em] text-[#EFEAE2]/68">
+              Connect
+            </h3>
+            <ul className="flex flex-col gap-1.5">
+              <li>
+                <a
+                  href={`mailto:${BRAND.email}`}
+                  className="inline-flex min-h-[36px] items-center text-[15px] text-[#EFEAE2]/90 transition-colors hover:text-[#E5C69B]"
+                >
+                  {BRAND.email}
+                </a>
+              </li>
+              {BRAND.social.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 text-[15px] text-[#EFEAE2]/90 transition-colors hover:text-[#E5C69B]"
+                  >
+                    <span>{s.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-mono-meta mb-4 text-[11px] uppercase tracking-[0.16em] text-[#EFEAE2]/68">
+              We cover
+            </h3>
+            <p className="text-[15px] leading-relaxed text-[#EFEAE2]/90">
+              {CORRIDORS.join(" · ")}
+            </p>
+          </div>
+        </div>
+
+        {/* Massive Scroll-Scrubbed PROPANGEL Wordmark */}
+        <div
+          ref={wordRef}
+          aria-hidden="true"
+          className="font-display flex justify-center overflow-hidden pb-4 pt-8 text-[clamp(3rem,13.5vw,12.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.02em] text-[#EFEAE2] select-none"
+        >
+          {"PROPANGEL".split("").map((char, idx) => (
+            <span key={idx} data-footer-char className="inline-block">
+              {char}
+            </span>
+          ))}
+        </div>
+
+        {/* Legal Strip */}
+        <div className="flex flex-col justify-between gap-4 border-t border-white/14 py-7 text-[12px] leading-relaxed text-[#EFEAE2]/68 md:flex-row md:items-center">
+          <span>
+            © {new Date().getFullYear()} {BRAND.name} · MahaRERA Reg. No.{" "}
+            {BRAND.rera}
+          </span>
+          <span className="max-w-xl md:text-right">
+            Images are for representation only. Project details, prices and
+            availability are subject to change. Please verify with the
+            respective MahaRERA registration before purchase.
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}

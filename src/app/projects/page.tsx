@@ -1,0 +1,232 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { CORRIDORS, PROPERTIES } from "@/data/propangel";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import {
+  DottedRule,
+  MagneticButton,
+  ParallaxFrame,
+  RiseReveal,
+  SplitLinesReveal,
+} from "@/components/MotionPrimitives";
+
+export default function ProjectsPage() {
+  const [filter, setFilter] = useState<"All" | "Residential" | "Commercial">(
+    "All"
+  );
+
+  const detailed = PROPERTIES.filter(
+    (p) => p.detail && (filter === "All" || p.type === filter)
+  );
+  const more = PROPERTIES.filter(
+    (p) => !p.detail && (filter === "All" || p.type === filter)
+  );
+
+  return (
+    <main className="min-h-screen bg-[#EFEAE2] text-[#141311]">
+      <Navbar variant="sticky" />
+
+      {/* Dark Projects Hero */}
+      <section className="mx-auto w-full max-w-[1440px] px-3 pt-24 sm:px-5 sm:pt-28 md:px-6">
+        <div className="relative overflow-hidden rounded-[26px] bg-[#121110] px-7 pb-12 pt-20 text-[#EFEAE2] sm:px-10 md:rounded-[32px] md:px-14 md:pt-28">
+          <p className="font-mono-meta mb-4 text-xs uppercase tracking-[0.18em] text-[#E5C69B]">
+            Portfolio · {String(PROPERTIES.length).padStart(2, "0")} Developments
+          </p>
+          <SplitLinesReveal
+            text="Projects"
+            as="h1"
+            immediate
+            className="font-display text-[clamp(3.6rem,13vw,11rem)] font-extralight uppercase leading-[0.88] tracking-[-0.055em]"
+          />
+
+          <div className="mt-10 flex flex-col justify-between gap-6 border-t border-white/12 pt-8 md:flex-row md:items-end">
+            <p className="max-w-md text-sm leading-relaxed text-[#EFEAE2]/70">
+              {String(PROPERTIES.length).padStart(2, "0")} handpicked addresses
+              across Mira Road and Mira-Bhayandar, from ready-to-move homes to
+              new-launch towers and boutique commercial hubs.
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {(["All", "Residential", "Commercial"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setFilter(tab)}
+                  className={`relative rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
+                    filter === tab
+                      ? "border-[#FBFAF7] bg-[#FBFAF7] text-[#141311]"
+                      : "border-white/20 text-[#EFEAE2]/80 hover:border-white/50"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Flagship Alternating Rows */}
+      <section className="mx-auto w-full max-w-[1440px] px-5 py-20 sm:px-8 md:py-28 lg:px-12">
+        <div className="space-y-24 md:space-y-32">
+          {detailed.map((item, idx) => (
+            <motion.article
+              key={item.slug}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.65, ease: [0.19, 1, 0.22, 1] }}
+              className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14"
+            >
+              <Link
+                href={`/projects/${item.slug}`}
+                className={`group relative block lg:col-span-7 ${
+                  idx % 2 === 1 ? "lg:order-2" : ""
+                }`}
+              >
+                <ParallaxFrame
+                  drift={7}
+                  reveal="clip"
+                  className="aspect-[5/4] rounded-[24px] bg-[#D9D2C6]"
+                >
+                  <img
+                    data-parallax-media
+                    src={item.image}
+                    alt={`${item.name} — ${item.location}`}
+                    loading="lazy"
+                    className="h-[114%] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    style={{ marginTop: "-7%" }}
+                  />
+                </ParallaxFrame>
+                <span className="absolute right-4 top-4 rounded-full border border-white/35 bg-black/35 px-3.5 py-1 text-xs font-medium text-[#FBFAF7] backdrop-blur-md">
+                  {item.type}
+                </span>
+              </Link>
+
+              <div className="lg:col-span-5">
+                <span className="font-mono-meta mb-3 block text-xs tracking-wider text-[#6F6A62]">
+                  0{idx + 1} / 0{detailed.length}
+                </span>
+                <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-light leading-[1.02] tracking-[-0.04em] text-[#141311]">
+                  {item.name}
+                </h2>
+                <p className="mt-2 text-sm text-[#6F6A62]">{item.location}</p>
+                <p className="font-display mt-2 text-xl text-[#9E733B]">
+                  {item.tagline}
+                </p>
+
+                <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-[#141311]/12 pt-5">
+                  {item.facts.slice(0, 4).map((f) => (
+                    <div key={f.label}>
+                      <dt className="font-mono-meta text-[11px] uppercase tracking-wider text-[#6F6A62]">
+                        {f.label}
+                      </dt>
+                      <dd className="font-display mt-1 text-lg text-[#141311]">
+                        {f.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <MagneticButton to={`/projects/${item.slug}`} variant="dark">
+                    View Project
+                  </MagneticButton>
+                  <MagneticButton href={item.enquireUrl} variant="ghost">
+                    Enquire
+                  </MagneticButton>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+
+      {/* Also in Our Portfolio (Suntek, Vihang, Mayfair, Sanghavi) */}
+      {more.length > 0 && (
+        <section className="mx-auto w-full max-w-[1440px] px-5 pb-20 sm:px-8 lg:px-12">
+          <DottedRule className="mb-14" />
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <RiseReveal>
+                <p className="font-mono-meta mb-2 text-xs uppercase tracking-[0.18em] text-[#6F6A62]">
+                  More Addresses
+                </p>
+              </RiseReveal>
+              <SplitLinesReveal
+                text="Also In Our Portfolio"
+                as="h2"
+                className="font-display text-[clamp(2rem,4vw,3.4rem)] font-light uppercase leading-[1.02] tracking-[-0.04em]"
+              />
+            </div>
+            <p className="max-w-sm text-sm text-[#6F6A62]">
+              Ask us for current inventory, floor plans, and developer pricing
+              across these Mira Road projects.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {more.map((item) => (
+              <a
+                key={item.slug}
+                href={item.enquireUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block"
+              >
+                <div className="aspect-[3/3.6] overflow-hidden rounded-[20px] bg-[#D9D2C6]">
+                  <img
+                    src={item.image}
+                    alt={`${item.name} — ${item.location}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="mt-4 flex items-center justify-between gap-3">
+                  <div>
+                    <h3 className="font-display text-xl text-[#141311]">
+                      {item.name}
+                    </h3>
+                    <p className="text-xs text-[#6F6A62]">{item.location}</p>
+                  </div>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#141311]/20 transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#141311] group-hover:text-[#EFEAE2]">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Corridors Marquee */}
+      <div className="pa-marquee my-8 py-6">
+        <div className="pa-marquee__track">
+          {[0, 1].map((grp) => (
+            <div key={grp} className="flex" aria-hidden={grp === 1}>
+              {[...CORRIDORS, ...CORRIDORS].map((c, i) => (
+                <span
+                  key={`${grp}-${i}`}
+                  className="font-display inline-flex items-center gap-8 pr-8 text-3xl font-light tracking-[-0.03em] text-[#141311] sm:text-5xl"
+                >
+                  {c}
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-[1.2px] rotate-[24deg] bg-[#9E733B] opacity-70"
+                  />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <Footer />
+    </main>
+  );
+}

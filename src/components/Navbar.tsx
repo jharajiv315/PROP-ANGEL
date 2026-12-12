@@ -71,7 +71,7 @@ export function Navbar({
     <>
       <header
         ref={navRef as React.RefObject<HTMLElement>}
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color,border-color] duration-500 ${
           hidden && !menuOpen ? "-translate-y-full" : "translate-y-0"
         } ${
           scrolled || !isHeroLight

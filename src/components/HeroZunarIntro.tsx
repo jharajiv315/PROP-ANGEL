@@ -18,6 +18,19 @@ let hasPlayedIntroThisSession = false;
 
 const WORDMARK = "PROPANGEL";
 
+function readCssPx(el: HTMLElement, prop: string, fallback: number): number {
+  const raw = getComputedStyle(el).getPropertyValue(prop).trim();
+  if (!raw) return fallback;
+  const num = parseFloat(raw);
+  if (Number.isNaN(num)) return fallback;
+  if (raw.endsWith("rem")) {
+    const rootSize =
+      parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    return num * rootSize;
+  }
+  return num;
+}
+
 export function HeroZunarIntro() {
   const { stopScroll, startScroll, scrollTo } = useSmoothScroll();
   const heroRef = useRef<HTMLElement>(null);
@@ -147,25 +160,23 @@ export function HeroZunarIntro() {
         : [];
 
       const targetRect = hero.getBoundingClientRect();
-      const styles = getComputedStyle(hero);
-      const loaderH = parseFloat(styles.getPropertyValue("--loader-h")) || 144;
-      const loaderOpen =
-        parseFloat(styles.getPropertyValue("--loader-open")) || 260;
+      const loaderH = readCssPx(hero, "--loader-h", 144);
+      const loaderOpen = readCssPx(hero, "--loader-open", 260);
       const wordFontSize = loaderWords[0]
         ? parseFloat(getComputedStyle(loaderWords[0]).fontSize)
-        : 160;
+        : 120;
       const wordGapOpen = loaderOpen + wordFontSize * 0.14;
-      const fullSpread = hero.clientWidth * 1.15;
+      const fullSpread = hero.clientWidth * 1.25;
       const wordWidths = loaderWords.map((w) => w.getBoundingClientRect().width);
       const xBias = ((wordWidths[0] ?? 0) - (wordWidths[1] ?? 0)) / 2;
 
       if (loader) gsap.set(loader, { display: "flex" });
-      gsap.set(glyphs, { yPercent: 108 });
+      gsap.set(glyphs, { y: 0, yPercent: 106, opacity: 1 });
       gsap.set(flashes, { display: "block", opacity: 1 });
-      gsap.set(wordChars, { yPercent: 112 });
-      if (buildingEl) gsap.set(buildingEl, { yPercent: 26, opacity: 0 });
-      if (tagEl) gsap.set(tagEl, { y: 20, opacity: 0 });
-      gsap.set(sideItems, { y: 22, opacity: 0 });
+      gsap.set(wordChars, { y: 0, yPercent: 112, opacity: 1 });
+      if (buildingEl) gsap.set(buildingEl, { yPercent: 14, opacity: 0 });
+      if (tagEl) gsap.set(tagEl, { y: 18, opacity: 0 });
+      gsap.set(sideItems, { y: 20, opacity: 0 });
       if (nav) gsap.set(nav, { opacity: 0, y: -12 });
       gsap.set(hero, { "--loader-word": "0px" });
 
@@ -181,7 +192,7 @@ export function HeroZunarIntro() {
         yPercent: -50,
         x: xBias,
         borderRadius: "10px",
-        opacity: 0,
+        opacity: 1,
       });
 
       stopScroll();
@@ -189,54 +200,49 @@ export function HeroZunarIntro() {
       const tl = gsap.timeline({
         defaults: { ease: "power4.out" },
         onComplete: () => {
+          hero.classList.remove("hero-intro-pending");
           hasPlayedIntroThisSession = true;
           setIntroDone(true);
         },
       });
 
-      // 1. Zunar-exact PROP ANGEL characters slide up cleanly from mask
+      // 1. Zunar-exact PROP ANGEL characters slide cleanly up from mask
       tl.to(
         glyphs,
         {
           yPercent: 0,
-          duration: 0.65,
-          ease: "power3.out",
+          duration: 0.62,
+          ease: "power3.inOut",
           stagger: 0.03,
         },
-        0.08
+        0.1
       );
 
-      // 2. Center portal slit fades in cleanly as it opens horizontally between PROP and ANGEL
+      // 2. Center portal slit expands smoothly horizontally between PROP and ANGEL
       tl.to(
         portal,
-        { opacity: 1, duration: 0.28, ease: "power1.out" },
-        0.68
-      );
-      tl.to(
-        portal,
-        { width: loaderOpen, duration: 0.6, ease: "power2.inOut" },
-        0.68
+        { width: loaderOpen, duration: 0.56, ease: "power2.inOut" },
+        0.72
       );
       tl.to(
         hero,
         {
           "--loader-word": `${wordGapOpen}px`,
-          duration: 0.6,
+          duration: 0.56,
           ease: "power2.inOut",
         },
-        0.68
+        0.72
       );
 
-      // 3. Three curated architectural flashes cross-fade inside the expanding portal
-      flashes.forEach((f, idx) => {
-        tl.to(
-          f,
-          { opacity: 0, duration: 0.22, ease: "power1.out" },
-          1.34 + idx * 0.22
-        );
-      });
+      // 3. Flash 1 -> Flash 2 -> Flash 3 inside the center window (keep Flash 3 visible into portal expansion)
+      if (flash1Ref.current) {
+        tl.to(flash1Ref.current, { opacity: 0, duration: 0.18, ease: "power1.out" }, 1.32);
+      }
+      if (flash2Ref.current) {
+        tl.to(flash2Ref.current, { opacity: 0, duration: 0.18, ease: "power1.out" }, 1.62);
+      }
 
-      // 4. Portal expands smoothly to fill the warm architectural studio canvas while PROP & ANGEL exit
+      // 4. Portal expands smoothly across full viewport while PROP & ANGEL sweep to edges
       tl.to(
         portal,
         {
@@ -244,23 +250,33 @@ export function HeroZunarIntro() {
           height: targetRect.height,
           x: 0,
           borderRadius: "0px",
-          duration: 1.02,
+          duration: 1.08,
           ease: "power3.inOut",
         },
-        2.0
+        1.92
       );
       tl.to(
         hero,
         {
           "--loader-word": `${fullSpread}px`,
-          duration: 1.02,
+          duration: 1.08,
           ease: "power3.inOut",
         },
-        2.0
+        1.92
       );
 
-      // 5. Unlock scroll and settle container geometry
+      // Smoothly cross-dissolve Flash 3 into the warm stone architectural stage mid-expansion (no empty beige gap)
+      if (flash3Ref.current) {
+        tl.to(
+          flash3Ref.current,
+          { opacity: 0, duration: 0.56, ease: "power2.inOut" },
+          2.5
+        );
+      }
+
+      // 5. Unlock scroll and clear geometry synchronously after removing hero-intro-pending
       tl.add(() => {
+        hero.classList.remove("hero-intro-pending");
         gsap.set(portal, {
           clearProps:
             "position,left,top,right,bottom,width,height,transform,borderRadius,opacity",
@@ -268,31 +284,31 @@ export function HeroZunarIntro() {
         if (loader) gsap.set(loader, { display: "none" });
         gsap.set(flashes, { display: "none" });
         startScroll();
-      }, 3.02);
+      }, 3.04);
 
-      // 6. Reveal PropAngel wordmark behind + rising cutout tower + nav + side facts
+      // 6. Reveal Nav + PropAngel wordmark + rising cutout tower + side facts seamlessly overlapped
       if (nav) {
-        tl.to(nav, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 2.78);
+        tl.to(nav, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 2.52);
       }
       tl.to(
         wordChars,
-        { yPercent: 0, duration: 1.25, stagger: 0.04, ease: "expo.out" },
-        2.82
+        { yPercent: 0, duration: 1.1, stagger: 0.035, ease: "expo.out" },
+        2.6
       );
       if (buildingEl) {
         tl.to(
           buildingEl,
-          { yPercent: 0, opacity: 1, duration: 1.45, ease: "expo.out" },
-          2.94
+          { yPercent: 0, opacity: 1, duration: 1.25, ease: "expo.out" },
+          2.68
         );
       }
       if (tagEl) {
-        tl.to(tagEl, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 3.05);
+        tl.to(tagEl, { y: 0, opacity: 1, duration: 0.85, ease: "power3.out" }, 2.74);
       }
       tl.to(
         sideItems,
-        { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: "power3.out" },
-        3.15
+        { y: 0, opacity: 1, duration: 0.85, stagger: 0.08, ease: "power3.out" },
+        2.82
       );
 
       bindScrollAndPointerParallax();
@@ -481,7 +497,7 @@ export function HeroZunarIntro() {
         <div
           ref={loaderRef}
           aria-hidden="true"
-          className="hero-loader font-display uppercase tracking-[-0.045em] text-[clamp(2.5rem,11vw,9.5rem)] font-normal leading-none"
+          className="hero-loader font-display uppercase tracking-[-0.045em] text-[clamp(2.2rem,8.4vw,7.8rem)] font-normal leading-none"
         >
           <span className="hero-word">
             {"PROP".split("").map((ch, i) => (

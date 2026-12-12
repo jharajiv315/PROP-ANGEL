@@ -246,6 +246,57 @@ body {
   will-change: transform;
 }
 
+/* Prevent pre-hydration flash of flash-photos or building before intro timeline runs */
+.hero-intro-pending .hero-portal {
+  left: 50%;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  width: 0;
+  height: var(--loader-h);
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+  opacity: 0;
+}
+
+.hero-intro-pending .hero-glyph {
+  transform: translateY(108%);
+}
+
+.hero-intro-pending .hero-word-char {
+  transform: translateY(112%);
+}
+
+.hero-intro-pending .hero-building,
+.hero-intro-pending .hero-tag,
+.hero-intro-pending .hero-side-item,
+.hero-intro-pending header {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro-pending .hero-portal {
+    inset: 0;
+    width: auto;
+    height: auto;
+    transform: none;
+    border-radius: 0;
+    opacity: 1;
+  }
+
+  .hero-intro-pending .hero-glyph,
+  .hero-intro-pending .hero-word-char {
+    transform: none;
+  }
+
+  .hero-intro-pending .hero-building,
+  .hero-intro-pending .hero-tag,
+  .hero-intro-pending .hero-side-item,
+  .hero-intro-pending header {
+    opacity: 1;
+  }
+}
+
 /* Zunar Footer dashed grid cells with corner triangle hover */
 .footer-cell {
   --cell-bg: transparent;

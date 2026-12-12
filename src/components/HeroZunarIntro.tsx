@@ -146,7 +146,7 @@ export function HeroZunarIntro() {
         ? gsap.utils.toArray<HTMLElement>(".hero-word", loader)
         : [];
 
-      const targetRect = portal.getBoundingClientRect();
+      const targetRect = hero.getBoundingClientRect();
       const styles = getComputedStyle(hero);
       const loaderH = parseFloat(styles.getPropertyValue("--loader-h")) || 144;
       const loaderOpen =
@@ -181,6 +181,7 @@ export function HeroZunarIntro() {
         yPercent: -50,
         x: xBias,
         borderRadius: "10px",
+        opacity: 0,
       });
 
       stopScroll();
@@ -193,40 +194,45 @@ export function HeroZunarIntro() {
         },
       });
 
-      // 1. Zunar-exact PROP ANGEL characters slide up from mask
+      // 1. Zunar-exact PROP ANGEL characters slide up cleanly from mask
       tl.to(
         glyphs,
         {
           yPercent: 0,
-          duration: 0.6,
-          ease: "power3.inOut",
+          duration: 0.65,
+          ease: "power3.out",
           stagger: 0.03,
         },
-        0.06
+        0.08
       );
 
-      // 2. Center portal slit opens horizontally between PROP and ANGEL
+      // 2. Center portal slit fades in cleanly as it opens horizontally between PROP and ANGEL
       tl.to(
         portal,
-        { width: loaderOpen, duration: 0.54, ease: "power1.inOut" },
-        0.65
+        { opacity: 1, duration: 0.28, ease: "power1.out" },
+        0.68
+      );
+      tl.to(
+        portal,
+        { width: loaderOpen, duration: 0.6, ease: "power2.inOut" },
+        0.68
       );
       tl.to(
         hero,
         {
           "--loader-word": `${wordGapOpen}px`,
-          duration: 0.54,
-          ease: "power1.inOut",
+          duration: 0.6,
+          ease: "power2.inOut",
         },
-        0.65
+        0.68
       );
 
-      // 3. Three curated architectural flashes play inside the expanding portal
+      // 3. Three curated architectural flashes cross-fade inside the expanding portal
       flashes.forEach((f, idx) => {
         tl.to(
           f,
-          { opacity: 0, duration: 0.16, ease: "power1.out" },
-          1.22 + idx * 0.22
+          { opacity: 0, duration: 0.22, ease: "power1.out" },
+          1.34 + idx * 0.22
         );
       });
 
@@ -238,55 +244,55 @@ export function HeroZunarIntro() {
           height: targetRect.height,
           x: 0,
           borderRadius: "0px",
-          duration: 1.0,
+          duration: 1.02,
           ease: "power3.inOut",
         },
-        1.88
+        2.0
       );
       tl.to(
         hero,
         {
           "--loader-word": `${fullSpread}px`,
-          duration: 1.0,
+          duration: 1.02,
           ease: "power3.inOut",
         },
-        1.88
+        2.0
       );
 
       // 5. Unlock scroll and settle container geometry
       tl.add(() => {
         gsap.set(portal, {
           clearProps:
-            "position,left,top,right,bottom,width,height,transform,borderRadius",
+            "position,left,top,right,bottom,width,height,transform,borderRadius,opacity",
         });
         if (loader) gsap.set(loader, { display: "none" });
         gsap.set(flashes, { display: "none" });
         startScroll();
-      }, 2.88);
+      }, 3.02);
 
       // 6. Reveal PropAngel wordmark behind + rising cutout tower + nav + side facts
       if (nav) {
-        tl.to(nav, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 2.68);
+        tl.to(nav, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 2.78);
       }
       tl.to(
         wordChars,
         { yPercent: 0, duration: 1.25, stagger: 0.04, ease: "expo.out" },
-        2.72
+        2.82
       );
       if (buildingEl) {
         tl.to(
           buildingEl,
           { yPercent: 0, opacity: 1, duration: 1.45, ease: "expo.out" },
-          2.84
+          2.94
         );
       }
       if (tagEl) {
-        tl.to(tagEl, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 2.95);
+        tl.to(tagEl, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 3.05);
       }
       tl.to(
         sideItems,
         { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: "power3.out" },
-        3.05
+        3.15
       );
 
       bindScrollAndPointerParallax();
@@ -303,20 +309,22 @@ export function HeroZunarIntro() {
     <section
       ref={heroRef}
       id="top"
-      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-gradient-to-b from-[#F7F4EF] to-[#EFEAE2]"
+      className={`relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-gradient-to-b from-[#F7F4EF] to-[#EFEAE2] ${
+        !introDone ? "hero-intro-pending" : ""
+      }`}
     >
       <Navbar variant="hero-light" navRef={navRef} />
 
       {/* Expanding portal container that becomes the clean architectural hero canvas */}
       <div
         ref={portalRef}
-        className="absolute inset-0 z-10 overflow-hidden bg-gradient-to-b from-[#F7F4EF] to-[#EFEAE2]"
+        className="hero-portal absolute inset-0 z-10 overflow-hidden bg-gradient-to-b from-[#F7F4EF] to-[#EFEAE2]"
       >
         {/* Intro flash photographs visible only during portal opening */}
         <div
           ref={flash1Ref}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-40"
+          className="pointer-events-none absolute inset-0 z-50"
         >
           <Image
             src="/images/flash-1.jpg"
@@ -330,7 +338,7 @@ export function HeroZunarIntro() {
         <div
           ref={flash2Ref}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-30"
+          className="pointer-events-none absolute inset-0 z-40"
         >
           <Image
             src="/images/flash-2.jpg"
@@ -344,7 +352,7 @@ export function HeroZunarIntro() {
         <div
           ref={flash3Ref}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20"
+          className="pointer-events-none absolute inset-0 z-30"
         >
           <Image
             src="/images/flash-3.jpg"

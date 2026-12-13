@@ -78,9 +78,11 @@ export function SplitLinesReveal({
 
     const lineNodes = el.querySelectorAll(".split-line");
     const ctx = gsap.context(() => {
-      gsap.set(lineNodes, { yPercent: 108 });
+      gsap.set(lineNodes, { yPercent: 108, opacity: 0.15, filter: "blur(3px)" });
       gsap.to(lineNodes, {
         yPercent: 0,
+        opacity: 1,
+        filter: "blur(0px)",
         duration,
         delay,
         stagger,
@@ -92,7 +94,7 @@ export function SplitLinesReveal({
           ? undefined
           : {
               trigger: el,
-              start: "top 86%",
+              start: "top 88%",
               once: true,
             },
       });
@@ -116,13 +118,191 @@ export function SplitLinesReveal({
 }
 
 /**
- * Zunar-faithful vertical rise reveal (opacity 0, y: 22 -> 0, power3.out).
+ * Character-level masked text splitting reveal with smooth blur settle (transitions-dev + Apple polish).
+ */
+export function SplitCharsReveal({
+  text,
+  as: Tag = "span",
+  className = "",
+  delay = 0,
+  stagger = 0.025,
+  duration = 0.9,
+}: {
+  text: string;
+  as?: "h1" | "h2" | "h3" | "p" | "span";
+  className?: string;
+  delay?: number;
+  stagger?: number;
+  duration?: number;
+}) {
+  const ref = useRef<HTMLElement | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const chars = el.querySelectorAll<HTMLElement>("[data-split-ch]");
+    if (!chars.length) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        chars,
+        { yPercent: 110, opacity: 0, filter: "blur(2.5px)" },
+        {
+          yPercent: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration,
+          delay,
+          stagger,
+          ease: "power4.out",
+          clearProps: "transform,opacity,filter",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
+        }
+      );
+    }, el);
+
+    return () => ctx.revert();
+  }, [text, delay, stagger, duration]);
+
+  return (
+    <Tag ref={ref as React.RefObject<never>} className={className} aria-label={text}>
+      {text.split(" ").map((word, wIdx, arr) => (
+        <React.Fragment key={`${word}-${wIdx}`}>
+          <span aria-hidden="true" className="inline-flex overflow-hidden py-[0.04em] -my-[0.04em]">
+            {word.split("").map((ch, cIdx) => (
+              <span
+                key={`${wIdx}-${cIdx}`}
+                data-split-ch
+                className="inline-block will-change-transform"
+              >
+                {ch}
+              </span>
+            ))}
+          </span>
+          {wIdx < arr.length - 1 ? " " : ""}
+        </React.Fragment>
+      ))}
+    </Tag>
+  );
+}
+
+/**
+ * Architectural drafting hairline with viewport-triggered SVG trace & crosshair endpoints.
+ */
+export function ArchitecturalDraftRule({
+  className = "",
+  light = false,
+}: {
+  className?: string;
+  light?: boolean;
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const line = wrap.querySelector<HTMLElement>("[data-draft-line]");
+    const ticks = wrap.querySelectorAll<HTMLElement>("[data-draft-tick]");
+
+    const ctx = gsap.context(() => {
+      if (ticks.length) {
+        gsap.fromTo(
+          ticks,
+          { scale: 0, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.14,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: wrap,
+              start: "top 90%",
+              once: true,
+            },
+          }
+        );
+      }
+      if (line) {
+        gsap.fromTo(
+          line,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 1.05,
+            ease: "power3.inOut",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: wrap,
+              start: "top 90%",
+              once: true,
+            },
+          }
+        );
+      }
+    }, wrap);
+
+    return () => ctx.revert();
+  }, []);
+
+  const strokeColor = light ? "bg-white/22" : "bg-[#141311]/16";
+  const tickColor = light ? "text-[#E5C69B]" : "text-[#9E733B]";
+
+  return (
+    <div
+      ref={wrapRef}
+      role="presentation"
+      className={`flex w-full items-center gap-2.5 ${className}`}
+    >
+      <svg
+        data-draft-tick
+        viewBox="0 0 10 10"
+        className={`h-2.5 w-2.5 shrink-0 ${tickColor}`}
+        aria-hidden="true"
+      >
+        <path
+          d="M5 0V10M0 5H10"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+      </svg>
+      <span
+        data-draft-line
+        className={`h-px flex-1 origin-left ${strokeColor}`}
+      />
+      <svg
+        data-draft-tick
+        viewBox="0 0 10 10"
+        className={`h-2.5 w-2.5 shrink-0 ${tickColor}`}
+        aria-hidden="true"
+      >
+        <path
+          d="M5 0V10M0 5H10"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Zunar-faithful vertical rise reveal with Apple smooth-out blurred settle.
  */
 export function RiseReveal({
   children,
   className = "",
   delay = 0,
-  y = 22,
+  y = 18,
   duration = 0.85,
 }: {
   children: React.ReactNode;
@@ -141,14 +321,15 @@ export function RiseReveal({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { opacity: 0, y },
+        { opacity: 0, y, filter: "blur(2px)" },
         {
           opacity: 1,
           y: 0,
+          filter: "blur(0px)",
           duration,
           delay,
           ease: "power3.out",
-          clearProps: "transform,opacity",
+          clearProps: "transform,opacity,filter",
           scrollTrigger: {
             trigger: el,
             start: "top 88%",

@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PROPERTIES, PropertyItem } from "@/data/propangel";
 import {
-  DottedRule,
+  ArchitecturalDraftRule,
   MagneticButton,
   RiseReveal,
   SplitLinesReveal,
@@ -102,7 +102,7 @@ function FeaturedConceptCard({ item }: { item: PropertyItem }) {
           <ConcaveCorner className="absolute -top-6 right-0" />
           <ConcaveCorner className="absolute bottom-0 -left-6" />
 
-          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#141311]/12 bg-[#FBFAF7] text-[#141311] shadow-[0_6px_16px_-10px_rgba(20,19,17,0.35)] transition-all duration-400 ease-out group-hover:scale-105 group-hover:border-[#9E733B] group-hover:bg-[#9E733B] group-hover:text-[#FBFAF7]">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#141311]/12 bg-[#FBFAF7] text-[#141311] shadow-[0_6px_16px_-10px_rgba(20,19,17,0.35)] transition-[transform,background-color,color,border-color] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] group-hover:scale-105 group-hover:border-[#9E733B] group-hover:bg-[#9E733B] group-hover:text-[#FBFAF7]">
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-400 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               strokeWidth={1.8}
@@ -112,7 +112,7 @@ function FeaturedConceptCard({ item }: { item: PropertyItem }) {
       </div>
 
       {/* Clean Peno Lab 4-tier metadata below card */}
-      <div className="mt-4 flex flex-col gap-1.5 px-0.5">
+      <div data-pcard-meta className="mt-4 flex flex-col gap-1.5 px-0.5">
         <div className="flex flex-wrap items-center gap-y-1 text-[12px] font-medium text-[#6F6A62]">
           {specs.map((spec, idx) => (
             <React.Fragment key={`${spec}-${idx}`}>
@@ -195,11 +195,13 @@ export function FeaturedPropertiesSection() {
       const imgs = gsap.utils.toArray<HTMLElement>(".pcard-parallax-img", grid);
 
       // Staggered card & architectural image curtain-in + scale-settle reveals
-      gsap.set(cards, { opacity: 0, y: 38 });
+      gsap.set(cards, { opacity: 0, y: 36 });
       const frames = gsap.utils.toArray<HTMLElement>("[data-pcard-frame]", grid);
       const settles = gsap.utils.toArray<HTMLElement>("[data-pcard-settle]", grid);
+      const metas = gsap.utils.toArray<HTMLElement>("[data-pcard-meta]", grid);
       gsap.set(frames, { clipPath: "inset(16% 0% 0% 0% round 24px)" });
       gsap.set(settles, { scale: 1.12 });
+      gsap.set(metas, { opacity: 0, y: 12, filter: "blur(2px)" });
 
       ScrollTrigger.batch(cards, {
         start: "top 88%",
@@ -211,30 +213,44 @@ export function FeaturedPropertiesSection() {
           const batchSettles = batch
             .map((card) => card.querySelector("[data-pcard-settle]"))
             .filter(Boolean);
+          const batchMetas = batch
+            .map((card) => card.querySelector("[data-pcard-meta]"))
+            .filter(Boolean);
 
           gsap.to(batch, {
             opacity: 1,
             y: 0,
             duration: 0.9,
             ease: "power3.out",
-            stagger: 0.1,
+            stagger: 0.08,
             clearProps: "transform,opacity",
           });
 
           gsap.to(batchFrames, {
             clipPath: "inset(0% 0% 0% 0% round 24px)",
-            duration: 1.1,
+            duration: 1.05,
             ease: "expo.out",
-            stagger: 0.1,
+            stagger: 0.08,
             clearProps: "clipPath",
           });
 
           gsap.to(batchSettles, {
             scale: 1,
-            duration: 1.3,
+            duration: 1.25,
             ease: "power3.out",
-            stagger: 0.1,
+            stagger: 0.08,
             clearProps: "transform",
+          });
+
+          gsap.to(batchMetas, {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            duration: 0.7,
+            delay: 0.14,
+            ease: "power3.out",
+            stagger: 0.08,
+            clearProps: "transform,opacity,filter",
           });
         },
       });
@@ -300,7 +316,7 @@ export function FeaturedPropertiesSection() {
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`relative min-h-[38px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                  className={`relative min-h-[38px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium transition-[color,transform] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] active:scale-[0.98] ${
                     selected
                       ? "text-[#EFEAE2]"
                       : "text-[#6F6A62] hover:text-[#141311]"
@@ -325,7 +341,7 @@ export function FeaturedPropertiesSection() {
         </RiseReveal>
       </div>
 
-      <DottedRule className="mb-12" />
+      <ArchitecturalDraftRule className="mb-12" />
 
       {/* Peno Lab 3x2 Notched Card Grid with Sequential Cascade & Inner Parallax */}
       <div

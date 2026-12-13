@@ -12,7 +12,12 @@ import {
   whatsappUrl,
 } from "@/data/propangel";
 import { BrandMark } from "@/components/Navbar";
-import { MagneticButton } from "@/components/MotionPrimitives";
+import {
+  ArchitecturalDraftRule,
+  MagneticButton,
+  RiseReveal,
+  SplitLinesReveal,
+} from "@/components/MotionPrimitives";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,7 +44,29 @@ export function Footer() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const chars = word.querySelectorAll("[data-footer-char]");
+    const cells = footer.querySelectorAll(".footer-cell");
     const ctx = gsap.context(() => {
+      if (cells.length) {
+        gsap.fromTo(
+          cells,
+          { opacity: 0, y: 16, filter: "blur(2px)" },
+          {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            duration: 0.7,
+            stagger: 0.045,
+            ease: "power3.out",
+            clearProps: "transform,opacity,filter",
+            scrollTrigger: {
+              trigger: cells[0],
+              start: "top 90%",
+              once: true,
+            },
+          }
+        );
+      }
+
       gsap.fromTo(
         chars,
         { yPercent: 100 },
@@ -68,12 +95,16 @@ export function Footer() {
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Top Conversion CTA Block */}
         <div className="pb-14 md:pb-20">
-          <p className="mb-4 text-sm text-[#EFEAE2]/72">
-            Ready to take the next step in Mumbai real estate?
-          </p>
-          <h2 className="font-display max-w-[14ch] text-[clamp(2.35rem,5.8vw,5.4rem)] font-light leading-[0.98] tracking-[-0.045em] text-[#EFEAE2]">
-            Let’s find the address you’ll call home.
-          </h2>
+          <RiseReveal>
+            <p className="mb-4 text-sm text-[#EFEAE2]/72">
+              Ready to take the next step in Mumbai real estate?
+            </p>
+          </RiseReveal>
+          <SplitLinesReveal
+            text="Let’s find the address you’ll call home."
+            as="h2"
+            className="font-display max-w-[14ch] text-[clamp(2.35rem,5.8vw,5.4rem)] font-light leading-[0.98] tracking-[-0.045em] text-[#EFEAE2]"
+          />
           <div className="mt-9 flex flex-wrap items-center gap-6">
             <MagneticButton
               href={whatsappUrl(DEFAULT_WHATSAPP_MSG)}
@@ -111,8 +142,10 @@ export function Footer() {
           </ul>
         </nav>
 
+        <ArchitecturalDraftRule light />
+
         {/* Clean 4-Column Structured Information Grid */}
-        <div className="grid gap-10 border-t border-white/14 py-12 sm:grid-cols-2 lg:grid-cols-[0.9fr_1.3fr_1fr_1fr]">
+        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[0.9fr_1.3fr_1fr_1fr]">
           <div className="flex flex-col justify-between gap-4">
             <Link
               href="/"

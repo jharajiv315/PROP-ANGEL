@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import {
   BRAND,
@@ -13,6 +14,7 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import {
+  ArchitecturalDraftRule,
   MagneticButton,
   ParallaxFrame,
   RiseReveal,
@@ -28,6 +30,7 @@ export default function ContactPage() {
     message: "",
   });
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
+  const [shakeKey, setShakeKey] = useState(0);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,7 +39,10 @@ export default function ContactPage() {
     if (!/^[+\d][\d\s-]{7,}$/.test(form.phone.trim()))
       nextErrors.phone = "Please enter a valid phone number";
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length) return;
+    if (Object.keys(nextErrors).length) {
+      setShakeKey((k) => k + 1);
+      return;
+    }
 
     const msg = [
       "Hi PropAngel, I have an enquiry.",
@@ -67,21 +73,24 @@ export default function ContactPage() {
           immediate
           className="font-display text-[clamp(3.2rem,11vw,9.5rem)] font-extralight uppercase leading-[0.9] tracking-[-0.055em]"
         />
-        <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#6F6A62]">
-          Have a query, need RERA documentation, or want to schedule a private
-          site visit? We’re here to help you every step of the way.
-        </p>
+        <RiseReveal delay={0.1}>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#6F6A62]">
+            Have a query, need RERA documentation, or want to schedule a private
+            site visit? We’re here to help you every step of the way.
+          </p>
+        </RiseReveal>
+        <ArchitecturalDraftRule className="mt-10" />
       </section>
 
       {/* Contact Card + WhatsApp Form */}
       <section className="mx-auto w-full max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-12">
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Dark Contact Card */}
-          <RiseReveal className="lg:col-span-5">
+        <div className="grid items-start gap-6 lg:grid-cols-12">
+          {/* Sticky Dark Contact Card */}
+          <RiseReveal className="lg:sticky lg:top-28 lg:col-span-5">
             <div className="flex h-full flex-col justify-between gap-8 rounded-[26px] bg-[#141311] p-7 text-[#EFEAE2] sm:p-10">
               <div className="space-y-6">
                 <div className="border-b border-white/14 pb-5">
-                  <span className="font-mono-meta mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-[#EFEAE2]/55">
+                  <span className="font-mono-meta mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-[#EFEAE2]/68">
                     Corporate Office
                   </span>
                   <a
@@ -95,7 +104,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="border-b border-white/14 pb-5">
-                  <span className="font-mono-meta mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-[#EFEAE2]/55">
+                  <span className="font-mono-meta mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-[#EFEAE2]/68">
                     Call Us
                   </span>
                   <a
@@ -107,7 +116,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="border-b border-white/14 pb-5">
-                  <span className="font-mono-meta mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-[#EFEAE2]/55">
+                  <span className="font-mono-meta mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-[#EFEAE2]/68">
                     WhatsApp
                   </span>
                   <a
@@ -122,7 +131,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="border-b border-white/14 pb-5">
-                  <span className="font-mono-meta mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-[#EFEAE2]/55">
+                  <span className="font-mono-meta mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-[#EFEAE2]/68">
                     Email
                   </span>
                   <a
@@ -134,7 +143,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <span className="font-mono-meta mb-2 block text-[11px] uppercase tracking-[0.14em] text-[#EFEAE2]/55">
+                  <span className="font-mono-meta mb-2 block text-[11px] uppercase tracking-[0.14em] text-[#EFEAE2]/68">
                     Follow
                   </span>
                   <div className="flex gap-5">
@@ -154,7 +163,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <p className="text-xs text-[#EFEAE2]/55">
+              <p className="text-xs text-[#EFEAE2]/68">
                 Our team is ready to assist with project details, investments,
                 partnerships, or customer support. MahaRERA No. {BRAND.rera}.
               </p>
@@ -174,7 +183,7 @@ export default function ContactPage() {
                 </p>
 
                 <div className="space-y-6">
-                  <div>
+                  <div key={`name-${errors.name ? shakeKey : "ok"}`} className={errors.name ? "t-error-shake" : ""}>
                     <label
                       htmlFor="f-name"
                       className="font-mono-meta mb-1 block text-[11px] uppercase tracking-wider text-[#6F6A62]"
@@ -184,11 +193,12 @@ export default function ContactPage() {
                     <input
                       id="f-name"
                       value={form.name}
-                      onChange={(e) =>
-                        setForm((f) => ({ ...f, name: e.target.value }))
-                      }
+                      onChange={(e) => {
+                        setForm((f) => ({ ...f, name: e.target.value }));
+                        if (errors.name) setErrors((err) => ({ ...err, name: undefined }));
+                      }}
                       placeholder="Your name"
-                      className={`w-full border-b bg-transparent py-3 text-base outline-none transition-colors ${
+                      className={`w-full border-b bg-transparent py-3 text-base outline-none transition-colors duration-[var(--duration-fast)] ${
                         errors.name
                           ? "border-[#b4472e]"
                           : "border-[#141311]/18 focus:border-[#141311]"
@@ -201,7 +211,7 @@ export default function ContactPage() {
                     )}
                   </div>
 
-                  <div>
+                  <div key={`phone-${errors.phone ? shakeKey : "ok"}`} className={errors.phone ? "t-error-shake" : ""}>
                     <label
                       htmlFor="f-phone"
                       className="font-mono-meta mb-1 block text-[11px] uppercase tracking-wider text-[#6F6A62]"
@@ -211,12 +221,13 @@ export default function ContactPage() {
                     <input
                       id="f-phone"
                       value={form.phone}
-                      onChange={(e) =>
-                        setForm((f) => ({ ...f, phone: e.target.value }))
-                      }
+                      onChange={(e) => {
+                        setForm((f) => ({ ...f, phone: e.target.value }));
+                        if (errors.phone) setErrors((err) => ({ ...err, phone: undefined }));
+                      }}
                       inputMode="tel"
                       placeholder="+91"
-                      className={`w-full border-b bg-transparent py-3 text-base outline-none transition-colors ${
+                      className={`w-full border-b bg-transparent py-3 text-base outline-none transition-colors duration-[var(--duration-fast)] ${
                         errors.phone
                           ? "border-[#b4472e]"
                           : "border-[#141311]/18 focus:border-[#141311]"
@@ -332,16 +343,19 @@ export default function ContactPage() {
           <ParallaxFrame
             drift={9}
             reveal="none"
-            className="absolute inset-0 h-full w-full"
+            className="!absolute inset-0 h-full w-full"
           >
-            <img
-              data-parallax-media
-              src="/images/palace-gold.jpg"
-              alt="Modern luxury residential architecture"
-              loading="lazy"
-              className="h-[118%] w-full object-cover"
-              style={{ marginTop: "-9%" }}
-            />
+            <div className="relative h-full w-full">
+              <Image
+                data-parallax-media
+                src="/images/palace-gold.jpg"
+                alt="Modern luxury residential architecture"
+                fill
+                sizes="(max-width: 1440px) 100vw, 1440px"
+                className="object-cover will-change-transform"
+                style={{ transform: "scale(1.18)" }}
+              />
+            </div>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/25"

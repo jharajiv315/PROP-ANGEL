@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -66,15 +67,20 @@ export default function AboutPage() {
           <ParallaxFrame
             drift={7}
             reveal="none"
-            className="absolute inset-0 h-full w-full"
+            className="!absolute inset-0 h-full w-full"
           >
-            <img
-              data-parallax-media
-              src="/images/jp-north.jpg"
-              alt="Mumbai high-rise residential skyline"
-              className="h-[116%] w-full object-cover object-center"
-              style={{ marginTop: "-8%" }}
-            />
+            <div className="relative h-full w-full">
+              <Image
+                data-parallax-media
+                src="/images/jp-north.jpg"
+                alt="Mumbai high-rise residential skyline"
+                fill
+                priority
+                sizes="(max-width: 1440px) 100vw, 1440px"
+                className="object-cover object-center will-change-transform"
+                style={{ transform: "scale(1.16)" }}
+              />
+            </div>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/75"
@@ -86,8 +92,8 @@ export default function AboutPage() {
               About PropAngel · Est. Mira Road
             </span>
             <p className="max-w-xs text-xs uppercase tracking-[0.08em] text-[#FBFAF7]/80 sm:text-right">
-              Elevate your lifestyle, embrace our legacy. Redefining urban
-              living with timeless transparency.
+              MahaRERA-registered advisory built on documented pricing and
+              verified titles across Mumbai.
             </p>
           </div>
 
@@ -189,7 +195,7 @@ export default function AboutPage() {
           The PropAngel Difference
         </p>
         <ScrubWords
-          text="Buying or investing in a property is one of life’s most important decisions. We focus on personalised guidance, transparent communication, and expert market insights, building lasting relationships based on trust, reliability, and exceptional service."
+          text="We match buyers, tenants, and investors with MahaRERA-verified projects across Mira Road and Mumbai through direct pricing checks, legal title review, and founder oversight."
           className="font-display max-w-4xl text-[clamp(1.6rem,3.6vw,3.3rem)] font-light leading-[1.14] tracking-[-0.03em] text-[#141311]"
         />
       </section>
@@ -201,12 +207,12 @@ export default function AboutPage() {
             {
               k: "Our Vision",
               img: "/images/suntek.jpg",
-              t: "To redefine urban living by creating iconic residential and commercial spaces that combine modern luxury, innovative technology, and sustainable design, delivering enduring value to our residents and stakeholders.",
+              t: "Make every residential and commercial transaction across Mira Road and Mumbai verifiable in writing, from first site walkthrough to registration.",
             },
             {
               k: "Our Mission",
               img: "/images/mayfair.jpg",
-              t: "To lead in building urban environments that blend modern luxury, green living, and Conscious Capitalism, generating enduring value and positive impact.",
+              t: "Connect buyers, owners, and builders across our 3,200+ broker network with checked project filings, clear fee terms, and direct senior accountability.",
             },
           ].map((card) => (
             <article key={card.k} className="relative">
@@ -215,13 +221,14 @@ export default function AboutPage() {
                 reveal="pop"
                 className="aspect-[4/4.4] rounded-[24px] bg-[#D9D2C6]"
               >
-                <img
+                <Image
                   data-parallax-media
                   src={card.img}
                   alt={card.k}
-                  loading="lazy"
-                  className="h-[114%] w-full object-cover"
-                  style={{ marginTop: "-7%" }}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 48vw"
+                  className="object-cover will-change-transform"
+                  style={{ transform: "scale(1.14)" }}
                 />
               </ParallaxFrame>
               <div className="relative z-10 mx-4 -mt-32 rounded-[20px] border border-white/60 bg-[#F7F4EF]/92 p-6 backdrop-blur-xl sm:mx-6 sm:p-8">
@@ -344,13 +351,14 @@ export default function AboutPage() {
               reveal="pop"
               className="aspect-[4/5] rounded-[22px] bg-[#1C1B19]"
             >
-              <img
+              <Image
                 data-parallax-media
                 src="/images/interior-lobby.jpg"
                 alt="Luxury residential lobby"
-                loading="lazy"
-                className="h-[114%] w-full object-cover"
-                style={{ marginTop: "-7%" }}
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover will-change-transform"
+                style={{ transform: "scale(1.14)" }}
               />
             </ParallaxFrame>
           </div>

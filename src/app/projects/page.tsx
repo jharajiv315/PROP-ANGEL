@@ -303,7 +303,7 @@ export default function ProjectsPage() {
                     </h3>
                     <p className="text-xs text-[#6F6A62]">{item.location}</p>
                   </div>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#141311]/20 transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#141311] group-hover:text-[#EFEAE2]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#141311]/20 transition-[transform,background-color,color,border-color] duration-[var(--duration-medium)] ease-[var(--ease-smooth-out)] group-hover:rotate-45 group-hover:border-[#141311] group-hover:bg-[#141311] group-hover:text-[#EFEAE2]">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>

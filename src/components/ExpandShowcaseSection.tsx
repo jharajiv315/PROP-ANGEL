@@ -4,6 +4,11 @@ import React, { useEffect, useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  ArchitecturalDraftRule,
+  RiseReveal,
+  SplitCharsReveal,
+} from "@/components/MotionPrimitives";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -109,19 +114,22 @@ export function ExpandShowcaseSection() {
         <div className="absolute inset-x-5 bottom-[12vh] z-10 mx-auto flex max-w-[1440px] flex-col justify-between gap-6 text-[#FBFAF7] sm:inset-x-8 md:flex-row md:items-end md:px-4">
           <h2 className="font-display text-[clamp(3.2rem,14vw,13rem)] font-extralight leading-[0.86] tracking-[-0.06em]">
             <span ref={word1Ref} className="block will-change-transform">
-              mira road
+              <SplitCharsReveal text="mira road" delay={0.05} stagger={0.03} />
             </span>
             <span
               ref={word2Ref}
               className="block pl-[0.55em] will-change-transform"
             >
-              mumbai
+              <SplitCharsReveal text="mumbai" delay={0.18} stagger={0.03} />
             </span>
           </h2>
-          <p className="max-w-[290px] text-[15px] leading-relaxed text-[#FBFAF7]/85">
-            Residential towers and commercial addresses verified for title
-            clarity, connectivity, and long-term value.
-          </p>
+          <RiseReveal delay={0.14} className="max-w-[300px] space-y-3">
+            <ArchitecturalDraftRule light />
+            <p className="text-[15px] leading-relaxed text-[#FBFAF7]/85">
+              Residential towers and commercial addresses verified for title
+              clarity, connectivity, and long-term value.
+            </p>
+          </RiseReveal>
         </div>
       </div>
     </section>

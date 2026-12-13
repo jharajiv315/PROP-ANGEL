@@ -21,6 +21,32 @@
   --radius-sm: 12px;
   --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 
+  /* transitions.dev & Apple motion scale tokens */
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-apple: cubic-bezier(0.16, 1, 0.3, 1);
+  --blur-small: 2px;
+  --blur-medium: 3px;
+  --distance-micro: 4px;
+  --distance-base: 8px;
+  --distance-medium: 12px;
+
+  /* transitions.dev 19-card-tilt tokens */
+  --tilt-perspective: 1100px;
+  --tilt-return: 900ms;
+  --tilt-return-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tilt-follow: 360ms;
+  --tilt-follow-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tilt-glare-opacity: 0.22;
+  --tilt-glare-fade: 300ms;
+  --tilt-glare-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
   --loader-h: 9rem;
   --loader-open: 16.25rem;
   --loader-word: 0px;
@@ -113,7 +139,8 @@ body {
 }
 
 .font-mono-meta {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Zunar dotted rule */
@@ -164,8 +191,9 @@ body {
   cursor: pointer;
   white-space: nowrap;
   user-select: none;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.28s ease, border-color 0.28s ease;
+  transition: transform var(--duration-medium) var(--ease-smooth-out),
+    color var(--duration-fast) var(--ease-smooth-out),
+    border-color var(--duration-fast) var(--ease-smooth-out);
 }
 
 .pa-btn__fill {
@@ -389,11 +417,69 @@ body {
 .pa-accordion-body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.45s var(--ease-expo);
+  transition: grid-template-rows var(--duration-slow) var(--ease-smooth-out);
 }
 
 .pa-accordion-item.is-open .pa-accordion-body {
   grid-template-rows: 1fr;
+}
+
+/* transitions.dev form error state shake */
+@keyframes paErrorShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(calc(var(--distance-base) * -1)); }
+  45% { transform: translateX(var(--distance-base)); }
+  70% { transform: translateX(-4px); }
+  85% { transform: translateX(3px); }
+}
+
+.t-error-shake {
+  animation: paErrorShake var(--duration-medium) var(--ease-smooth-out);
+}
+
+/* transitions.dev 3D subtle card tilt + cursor specular glare */
+.t-tilt-card {
+  position: relative;
+  overflow: hidden;
+  transform:
+    perspective(var(--tilt-perspective))
+    rotateX(var(--tilt-rx, 0deg))
+    rotateY(var(--tilt-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform var(--tilt-return) var(--tilt-return-ease);
+  will-change: transform;
+}
+
+.t-tilt-card.is-tilting {
+  transition: transform var(--tilt-follow) var(--tilt-follow-ease);
+}
+
+.t-tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle 110px at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+      rgba(229, 198, 155, 0.28), rgba(229, 198, 155, 0.05) 52%, rgba(229, 198, 155, 0) 84%),
+    radial-gradient(circle 280px at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+      rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 80%);
+  transition: opacity var(--tilt-glare-fade) var(--tilt-glare-ease);
+}
+
+.t-tilt.is-hover .t-tilt-glare {
+  opacity: var(--tilt-glare-opacity);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-tilt-card {
+    transform: none !important;
+    transition: none !important;
+  }
+  .t-tilt-glare {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

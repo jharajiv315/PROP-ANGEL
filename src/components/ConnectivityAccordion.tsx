@@ -34,7 +34,7 @@ export function ConnectivityAccordion({
               >
                 <span className="h-[1.5px] w-3 bg-[#141311]" />
                 <span
-                  className={`absolute h-3 w-[1.5px] bg-[#141311] transition-transform duration-300 ${
+                  className={`absolute h-3 w-[1.5px] bg-[#141311] transition-transform duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] ${
                     isOpen ? "scale-y-0" : "scale-y-100"
                   }`}
                 />

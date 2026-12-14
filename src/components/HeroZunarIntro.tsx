@@ -381,14 +381,14 @@ export function HeroZunarIntro() {
         </div>
 
         {/* Settled PropAngel Architectural Hero Stage */}
-        <div className="relative mx-auto h-full w-full max-w-[1440px] px-5 pb-8 pt-20 sm:px-8 sm:pt-28 md:px-12">
+        <div className="relative mx-auto h-full w-full max-w-[1440px] px-5 pb-8 pt-[calc(76px+4svh)] sm:px-8 sm:pt-28 md:px-12">
           {/* Top tagline */}
           <p className="hero-tag relative z-10 mx-auto max-w-[30ch] text-center font-display text-[13.5px] font-light leading-snug tracking-[-0.015em] text-[#2B2926] sm:max-w-none sm:text-[clamp(1rem,1.9vw,1.65rem)]">
             Premium residential &amp; commercial towers · Mira Road, Mumbai
           </p>
 
           {/* Giant PROPANGEL architectural wordmark behind the tower cutout */}
-          <div ref={wordWrapRef} className="relative z-10 mt-2 will-change-transform">
+          <div ref={wordWrapRef} className="relative z-10 mt-3 will-change-transform sm:mt-2">
             <h1
               aria-label="PropAngel"
               className="font-display flex justify-center overflow-hidden py-[0.04em] text-[clamp(2.65rem,14.8vw,13.5rem)] font-normal leading-[0.9] tracking-[-0.045em] text-[#141311] select-none sm:text-[clamp(2.35rem,12.6vw,13.5rem)]"
@@ -440,7 +440,7 @@ export function HeroZunarIntro() {
                 width={669}
                 height={880}
                 priority
-                className="hero-building relative block h-[min(65svh,146vw)] w-auto max-w-none select-none object-contain drop-shadow-[0_24px_34px_rgba(32,24,14,0.16)] sm:h-[min(71vh,70vw)]"
+                className="hero-building relative block h-[min(69svh,154vw)] w-auto max-w-none select-none object-contain drop-shadow-[0_24px_34px_rgba(32,24,14,0.16)] sm:h-[min(71vh,70vw)]"
               />
             </div>
           </div>

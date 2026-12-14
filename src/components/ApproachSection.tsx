@@ -184,20 +184,26 @@ export function ApproachSection() {
             target="_blank"
             rel="noopener noreferrer"
             onMouseEnter={() => handleEnterItem(idx)}
-            className="group relative grid grid-cols-[44px_1fr_46px] items-center gap-4 py-8 transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:bg-[#FBFAF7]/45 md:grid-cols-[72px_1.2fr_1fr_48px] md:gap-6 md:py-11"
+            className="group relative flex flex-col gap-4 py-8 transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:bg-[#FBFAF7]/50 md:grid md:grid-cols-[64px_1.15fr_1fr_52px] md:items-center md:gap-8 md:py-11"
           >
-            <span className="font-mono-meta text-xs text-[#6F6A62] transition-colors duration-[var(--duration-fast)] group-hover:text-[#9E733B]">
-              {srv.num}
-            </span>
-            <h3 className="font-display text-[clamp(1.75rem,4vw,4rem)] font-light leading-none tracking-[-0.045em] text-[#141311] transition-transform duration-[var(--duration-medium)] ease-[var(--ease-smooth-out)] group-hover:translate-x-3.5">
+            <div className="flex items-center justify-between md:contents">
+              <span className="font-mono-meta text-xs tracking-[0.12em] text-[#6F6A62] transition-colors duration-[var(--duration-fast)] group-hover:text-[#9E733B] md:order-1">
+                {srv.num}
+              </span>
+
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#141311]/20 text-[#141311] transition-[transform,background-color,color,border-color] duration-[var(--duration-medium)] ease-[var(--ease-smooth-out)] group-hover:rotate-45 group-hover:border-[#141311] group-hover:bg-[#141311] group-hover:text-[#EFEAE2] md:order-4 md:justify-self-end">
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+              </span>
+            </div>
+
+            <h3 className="font-display text-[clamp(1.85rem,3.6vw,3.45rem)] font-light leading-[1.04] tracking-[-0.04em] text-[#141311] transition-transform duration-[var(--duration-medium)] ease-[var(--ease-smooth-out)] group-hover:translate-x-2.5 md:order-2">
               {srv.title}
             </h3>
-            <p className="col-span-2 col-start-2 text-sm leading-relaxed text-[#6F6A62] md:col-span-1 md:col-start-auto">
+
+            <p className="max-w-md text-[15px] leading-[1.6] text-[#6F6A62] transition-colors duration-[var(--duration-fast)] group-hover:text-[#2B2926] md:order-3">
               {srv.text}
             </p>
-            <span className="col-start-3 row-start-1 flex h-11 w-11 items-center justify-center rounded-full border border-[#141311]/25 text-[#141311] transition-[transform,background-color,color,border-color] duration-[var(--duration-medium)] ease-[var(--ease-smooth-out)] group-hover:rotate-45 group-hover:border-[#9E733B] group-hover:bg-[#141311] group-hover:text-[#EFEAE2] md:col-start-auto">
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
-            </span>
+
             <span
               data-service-rule
               aria-hidden="true"

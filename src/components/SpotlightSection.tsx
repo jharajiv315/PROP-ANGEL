@@ -135,7 +135,7 @@ export function SpotlightSection() {
       ref={sectionRef}
       id="spotlight"
       aria-label="The Palace Gold Spotlight"
-      className="mx-auto w-full max-w-[1440px] px-5 py-24 sm:px-8 md:py-36 lg:px-12"
+      className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 md:py-36 lg:px-12"
     >
       {/* Top Editorial Header Row */}
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -165,13 +165,13 @@ export function SpotlightSection() {
         </RiseReveal>
       </div>
 
-      <ArchitecturalDraftRule className="my-10 md:my-14" />
+      <ArchitecturalDraftRule className="my-8 md:my-14" />
 
       {/* Apple-Minimal Sticky Split Stage */}
-      <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-20">
+      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-20">
         {/* Left: Clean Unadorned Sticky Photograph + Quiet Under-Frame Caption */}
-        <div className="lg:col-span-6 lg:sticky lg:top-[13vh]">
-          <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-[22px] bg-[#D9D2C6] ring-1 ring-[#141311]/10 lg:aspect-auto lg:h-[70vh]">
+        <div className="min-w-0 lg:col-span-6 lg:sticky lg:top-[13vh]">
+          <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-[22px] bg-[#D9D2C6] ring-1 ring-[#141311]/10 lg:aspect-auto lg:h-[70vh]">
             <div
               ref={parallaxRef}
               className="relative h-full w-full will-change-transform"
@@ -208,7 +208,7 @@ export function SpotlightSection() {
 
           {/* Minimal Under-Frame Caption & Numeric Switcher */}
           <div className="mt-4 flex items-center justify-between gap-4 border-b border-[#141311]/12 pb-3">
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <AnimatePresence mode="wait">
                 <motion.p
                   key={current.num}
@@ -271,7 +271,7 @@ export function SpotlightSection() {
         </div>
 
         {/* Right: Pure Open Hairline Editorial Chapters (No SaaS Cards, No Pill Clouds) */}
-        <div className="flex flex-col lg:col-span-6">
+        <div className="flex min-w-0 flex-col lg:col-span-6">
           {chapters.map((ch, idx) => {
             const isActive = idx === activeChapter;
             return (
@@ -282,7 +282,7 @@ export function SpotlightSection() {
                 }}
                 onMouseEnter={() => setActiveChapter(idx)}
                 onClick={() => setActiveChapter(idx)}
-                className={`relative cursor-pointer border-t border-[#141311]/12 py-8 transition-opacity duration-[var(--duration-medium)] ease-[var(--ease-smooth-out)] lg:py-10 ${
+                className={`relative cursor-pointer border-t border-[#141311]/12 py-6 transition-opacity duration-[var(--duration-medium)] ease-[var(--ease-smooth-out)] active:scale-[0.995] lg:py-10 ${
                   isActive ? "opacity-100" : "opacity-45 hover:opacity-85"
                 }`}
               >

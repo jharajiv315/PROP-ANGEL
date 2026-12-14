@@ -93,10 +93,10 @@ export function ExpandShowcaseSection() {
   }, []);
 
   return (
-    <section ref={wrapRef} className="relative h-[115vh] w-full">
+    <section ref={wrapRef} className="relative h-[102svh] w-full overflow-x-clip md:h-[115vh]">
       <div
         ref={frameRef}
-        className="sticky top-0 h-[100vh] w-full overflow-hidden bg-[#141311]"
+        className="sticky top-0 h-[88svh] min-h-[540px] w-full overflow-hidden bg-[#141311] md:h-[100vh]"
       >
         <Image
           ref={imgRef}
@@ -111,14 +111,14 @@ export function ExpandShowcaseSection() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-black/15 to-black/65"
         />
 
-        <div className="absolute inset-x-5 bottom-[12vh] z-10 mx-auto flex max-w-[1440px] flex-col justify-between gap-6 text-[#FBFAF7] sm:inset-x-8 md:flex-row md:items-end md:px-4">
-          <h2 className="font-display text-[clamp(3.2rem,14vw,13rem)] font-extralight leading-[0.86] tracking-[-0.06em]">
+        <div className="absolute inset-x-5 bottom-10 z-10 mx-auto flex max-w-[1440px] flex-col justify-between gap-5 text-[#FBFAF7] sm:inset-x-8 md:bottom-[12vh] md:flex-row md:items-end md:gap-6 md:px-4">
+          <h2 className="font-display text-[clamp(2.9rem,14vw,13rem)] font-extralight leading-[0.86] tracking-[-0.06em]">
             <span ref={word1Ref} className="block will-change-transform">
               <SplitCharsReveal text="mira road" delay={0.05} stagger={0.03} />
             </span>
             <span
               ref={word2Ref}
-              className="block pl-[0.55em] will-change-transform"
+              className="block pl-[0.35em] will-change-transform sm:pl-[0.55em]"
             >
               <SplitCharsReveal text="mumbai" delay={0.18} stagger={0.03} />
             </span>

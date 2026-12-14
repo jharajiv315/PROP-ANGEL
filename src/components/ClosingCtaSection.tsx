@@ -13,7 +13,7 @@ export function ClosingCtaSection() {
   return (
     <>
       {/* Corridors Marquee */}
-      <div className="pa-marquee py-6">
+      <div className="pa-marquee py-4 md:py-6">
         <div className="pa-marquee__track">
           {[0, 1].map((grp) => (
             <div key={grp} className="flex" aria-hidden={grp === 1}>
@@ -21,7 +21,7 @@ export function ClosingCtaSection() {
                 (corridor, i) => (
                   <span
                     key={`${grp}-${i}`}
-                    className="font-display inline-flex items-center gap-10 pr-10 text-[clamp(2rem,4.4vw,4.2rem)] font-light tracking-[-0.04em] text-[#141311]"
+                    className="font-display inline-flex items-center gap-6 pr-6 text-[clamp(1.65rem,4.4vw,4.2rem)] font-light tracking-[-0.04em] text-[#141311] md:gap-10 md:pr-10"
                   >
                     {corridor}
                     <span
@@ -37,7 +37,7 @@ export function ClosingCtaSection() {
       </div>
 
       {/* Full-Bleed Architectural Parallax Band */}
-      <section className="relative flex h-[90vh] min-h-[540px] items-end overflow-hidden bg-[#141311] text-[#FBFAF7]">
+      <section className="relative flex h-[72svh] min-h-[460px] items-end overflow-hidden bg-[#141311] text-[#FBFAF7] md:h-[90vh] md:min-h-[540px]">
         <ParallaxFrame
           drift={10}
           reveal="none"
@@ -58,7 +58,7 @@ export function ClosingCtaSection() {
           />
         </ParallaxFrame>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-8 px-5 pb-[10vh] sm:px-8 lg:flex-row lg:items-end lg:px-12">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-7 px-5 pb-12 sm:px-8 md:gap-8 md:pb-[10vh] lg:flex-row lg:items-end lg:px-12">
           <SplitLinesReveal
             text="Verified addresses across Mira Road and Mumbai."
             as="h2"

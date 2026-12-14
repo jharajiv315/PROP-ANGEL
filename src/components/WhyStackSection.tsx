@@ -67,6 +67,7 @@ export function WhyStackSection() {
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>(".stack-card", stack);
+      const isDesktop = window.innerWidth >= 1024;
 
       cards.forEach((card, i) => {
         ScrollTrigger.create({
@@ -97,7 +98,7 @@ export function WhyStackSection() {
           );
         }
 
-        if (i === cards.length - 1) return;
+        if (!isDesktop || i === cards.length - 1) return;
 
         const triggerConfig = {
           trigger: cards[i + 1],
@@ -163,9 +164,9 @@ export function WhyStackSection() {
     <section
       id="why-propangel"
       aria-label="Why PropAngel"
-      className="mx-auto w-full max-w-[1440px] px-5 py-24 sm:px-8 md:py-36 lg:px-12"
+      className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 md:py-36 lg:px-12"
     >
-      <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-16">
         {/* Sticky Left Column: Open Apple Editorial Hairline Navigation */}
         <div className="lg:col-span-5 lg:sticky lg:top-[15vh]">
           <RiseReveal>
@@ -243,7 +244,7 @@ export function WhyStackSection() {
         {/* Right Column: Dark Architectural Obsidian/Bronze Sheets with 3D Tilt & Framing */}
         <div
           ref={stackRef}
-          className="flex flex-col gap-6 pb-[8vh] lg:col-span-7"
+          className="flex flex-col gap-5 pb-2 lg:col-span-7 lg:gap-6 lg:pb-[8vh]"
         >
           {WHY_DIFFERENT.map((item, i) => {
             const meta = CARD_META[i % CARD_META.length];
@@ -252,11 +253,15 @@ export function WhyStackSection() {
                 key={item.title}
                 onPointerMove={handleTiltMove}
                 onPointerLeave={handleTiltLeave}
-                style={{ top: `calc(15vh + ${i * 22}px)` }}
-                className="stack-card t-tilt sticky origin-top will-change-transform"
+                style={
+                  {
+                    "--stack-top": `calc(15vh + ${i * 22}px)`,
+                  } as React.CSSProperties
+                }
+                className="stack-card t-tilt relative origin-top will-change-transform lg:sticky lg:top-[var(--stack-top)]"
               >
                 <div
-                  className={`t-tilt-card group rounded-[26px] border p-7 shadow-[0_28px_70px_-32px_rgba(18,17,16,0.52)] sm:p-9 md:p-11 ${meta.surface}`}
+                  className={`t-tilt-card group rounded-[22px] border p-5 shadow-[0_28px_70px_-32px_rgba(18,17,16,0.52)] sm:rounded-[26px] sm:p-9 md:p-11 ${meta.surface}`}
                 >
                   {/* Specular top edge subtle architectural highlight */}
                   <div
@@ -267,12 +272,12 @@ export function WhyStackSection() {
                   <div data-stack-enter className="relative z-10 h-full">
                     <div
                       data-stack-inner
-                      className="grid items-stretch gap-8 md:min-h-[34vh] md:grid-cols-[1.15fr_0.95fr]"
+                      className="grid items-stretch gap-5 md:min-h-[34vh] md:grid-cols-[1.15fr_0.95fr] md:gap-8"
                     >
                       {/* Left Copy & Concrete Anchor */}
-                      <div className="flex flex-col justify-between gap-7">
+                      <div className="flex flex-col justify-between gap-5 md:gap-7">
                         <div>
-                          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                          <div className="flex items-center justify-between border-b border-white/10 pb-3.5 md:pb-4">
                             <span className="font-mono-meta text-[11px] tracking-[0.16em] text-[#E5C69B]">
                               0{i + 1} / 0{WHY_DIFFERENT.length}
                             </span>
@@ -281,21 +286,21 @@ export function WhyStackSection() {
                             </span>
                           </div>
 
-                          <h3 className="font-display mt-6 text-[clamp(1.55rem,2.6vw,2.25rem)] font-light leading-[1.1] tracking-[-0.035em] text-[#F7F4EF]">
+                          <h3 className="font-display mt-4 text-[clamp(1.45rem,2.6vw,2.25rem)] font-light leading-[1.1] tracking-[-0.035em] text-[#F7F4EF] md:mt-6">
                             {item.title}
                           </h3>
-                          <p className="mt-3.5 text-[15px] leading-[1.65] text-[#EFEAE2]/78">
+                          <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#EFEAE2]/78 sm:text-[15px] sm:leading-[1.65] md:mt-3.5">
                             {item.text}
                           </p>
                         </div>
 
-                        <p className="font-mono-meta border-t border-white/10 pt-4 text-[11px] uppercase tracking-[0.12em] text-[#E5C69B]/90">
+                        <p className="font-mono-meta border-t border-white/10 pt-3.5 text-[11px] uppercase tracking-[0.12em] text-[#E5C69B]/90 md:pt-4">
                           {meta.proof}
                         </p>
                       </div>
 
                       {/* Right Recessed Architectural Frame */}
-                      <div className="relative min-h-[210px] overflow-hidden rounded-[16px] bg-[#0D0C0B] ring-1 ring-white/10 md:min-h-full">
+                      <div className="relative h-[175px] overflow-hidden rounded-[14px] bg-[#0D0C0B] ring-1 ring-white/10 sm:h-[210px] sm:rounded-[16px] md:h-auto md:min-h-full">
                         <Image
                           src={meta.image}
                           alt={meta.alt}

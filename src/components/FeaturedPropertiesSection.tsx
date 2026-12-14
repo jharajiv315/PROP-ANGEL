@@ -283,10 +283,10 @@ export function FeaturedPropertiesSection() {
   return (
     <section
       id="projects"
-      className="mx-auto w-full max-w-[1440px] px-5 py-24 sm:px-8 md:py-32 lg:px-12"
+      className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 md:py-32 lg:px-12"
     >
       {/* Header Row */}
-      <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-6 md:mb-10 lg:flex-row lg:items-end">
         <div className="max-w-xl">
           <RiseReveal>
             <p className="font-display mb-3 text-lg italic text-[#6F6A62] sm:text-xl">
@@ -307,8 +307,8 @@ export function FeaturedPropertiesSection() {
         </div>
 
         {/* Clean Filter Tabs */}
-        <RiseReveal delay={0.1}>
-          <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-[#141311]/12 bg-[#F7F4EF] p-1">
+        <RiseReveal delay={0.1} className="max-w-full">
+          <div className="flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[#141311]/12 bg-[#F7F4EF] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:w-auto sm:flex-wrap sm:gap-1.5">
             {tabs.map((tab) => {
               const selected = activeTab === tab;
               return (
@@ -316,7 +316,7 @@ export function FeaturedPropertiesSection() {
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`relative min-h-[38px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium transition-[color,transform] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] active:scale-[0.98] ${
+                  className={`relative min-h-[38px] shrink-0 cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11.5px] font-medium transition-[color,transform] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] active:scale-[0.98] sm:px-4 sm:text-xs ${
                     selected
                       ? "text-[#EFEAE2]"
                       : "text-[#6F6A62] hover:text-[#141311]"
@@ -341,12 +341,12 @@ export function FeaturedPropertiesSection() {
         </RiseReveal>
       </div>
 
-      <ArchitecturalDraftRule className="mb-12" />
+      <ArchitecturalDraftRule className="mb-8 md:mb-12" />
 
       {/* Peno Lab 3x2 Notched Card Grid with Sequential Cascade & Inner Parallax */}
       <div
         ref={gridRef}
-        className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-3"
       >
         {items.map((item) => (
           <FeaturedConceptCard key={item.slug} item={item} />
@@ -354,7 +354,7 @@ export function FeaturedPropertiesSection() {
       </div>
 
       {/* Bottom View All Bar */}
-      <div className="mt-16 flex flex-col items-start justify-between gap-5 border-t border-[#141311]/14 pt-8 sm:flex-row sm:items-center">
+      <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-[#141311]/14 pt-7 sm:flex-row sm:items-center md:mt-16 md:pt-8">
         <p className="text-sm text-[#6F6A62]">
           Showing {items.length} of {PROPERTIES.length} active addresses across
           Mira Road and Mira-Bhayandar, including Mayfair &amp; Sanghavi.

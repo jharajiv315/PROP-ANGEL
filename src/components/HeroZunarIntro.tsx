@@ -381,9 +381,9 @@ export function HeroZunarIntro() {
         </div>
 
         {/* Settled PropAngel Architectural Hero Stage */}
-        <div className="relative mx-auto h-full w-full max-w-[1440px] px-5 pb-8 pt-24 sm:px-8 sm:pt-28 md:px-12">
+        <div className="relative mx-auto h-full w-full max-w-[1440px] px-5 pb-8 pt-20 sm:px-8 sm:pt-28 md:px-12">
           {/* Top tagline */}
-          <p className="hero-tag relative z-10 text-center font-display text-[clamp(1rem,1.9vw,1.65rem)] font-light tracking-[-0.015em] text-[#2B2926]">
+          <p className="hero-tag relative z-10 mx-auto max-w-[30ch] text-center font-display text-[13.5px] font-light leading-snug tracking-[-0.015em] text-[#2B2926] sm:max-w-none sm:text-[clamp(1rem,1.9vw,1.65rem)]">
             Premium residential &amp; commercial towers · Mira Road, Mumbai
           </p>
 
@@ -391,7 +391,7 @@ export function HeroZunarIntro() {
           <div ref={wordWrapRef} className="relative z-10 mt-2 will-change-transform">
             <h1
               aria-label="PropAngel"
-              className="font-display flex justify-center overflow-hidden py-[0.04em] text-[clamp(2.35rem,12.6vw,13.5rem)] font-normal leading-[0.9] tracking-[-0.045em] text-[#141311] select-none"
+              className="font-display flex justify-center overflow-hidden py-[0.04em] text-[clamp(2.65rem,14.8vw,13.5rem)] font-normal leading-[0.9] tracking-[-0.045em] text-[#141311] select-none sm:text-[clamp(2.35rem,12.6vw,13.5rem)]"
             >
               {WORDMARK.split("").map((ch, idx) => (
                 <span
@@ -405,10 +405,14 @@ export function HeroZunarIntro() {
             </h1>
           </div>
 
+          <p className="hero-side-item relative z-10 mx-auto mt-2.5 max-w-[30ch] text-center text-[13.5px] leading-[1.45] text-[#5C574F] md:hidden">
+            MahaRERA-registered advisory · 15+ years across Mumbai
+          </p>
+
           {/* Warm champagne ambient glow behind the building (softly contained above bottom edge) */}
           <span
             aria-hidden="true"
-            className="hero-glow pointer-events-none absolute bottom-[14%] left-1/2 z-0 h-[54vh] w-[68vw] -translate-x-1/2 rounded-full"
+            className="hero-glow pointer-events-none absolute bottom-[12%] left-1/2 z-0 h-[44vh] w-[92vw] -translate-x-1/2 rounded-full sm:bottom-[14%] sm:h-[54vh] sm:w-[68vw]"
             style={{
               background:
                 "radial-gradient(closest-side, rgba(216,190,150,0.38) 0%, rgba(216,190,150,0.14) 52%, rgba(216,190,150,0) 100%)",
@@ -436,7 +440,7 @@ export function HeroZunarIntro() {
                 width={669}
                 height={880}
                 priority
-                className="hero-building relative block h-[min(64vh,105vw)] w-auto max-w-none select-none object-contain drop-shadow-[0_24px_34px_rgba(32,24,14,0.16)] sm:h-[min(71vh,70vw)]"
+                className="hero-building relative block h-[min(65svh,146vw)] w-auto max-w-none select-none object-contain drop-shadow-[0_24px_34px_rgba(32,24,14,0.16)] sm:h-[min(71vh,70vw)]"
               />
             </div>
           </div>

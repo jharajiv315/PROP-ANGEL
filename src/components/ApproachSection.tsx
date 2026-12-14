@@ -123,9 +123,9 @@ export function ApproachSection() {
   return (
     <section
       id="services"
-      className="mx-auto w-full max-w-[1440px] px-5 py-24 sm:px-8 md:py-36 lg:px-12"
+      className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 md:py-36 lg:px-12"
     >
-      <div className="mb-12 flex flex-col justify-between gap-6 md:mb-20 lg:flex-row lg:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-5 md:mb-20 lg:flex-row lg:items-end">
         <div>
           <RiseReveal>
             <p className="font-display mb-4 text-lg italic text-[#6F6A62] sm:text-xl">
@@ -184,7 +184,7 @@ export function ApproachSection() {
             target="_blank"
             rel="noopener noreferrer"
             onMouseEnter={() => handleEnterItem(idx)}
-            className="group relative flex flex-col gap-4 py-8 transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:bg-[#FBFAF7]/50 md:grid md:grid-cols-[64px_1.15fr_1fr_52px] md:items-center md:gap-8 md:py-11"
+            className="group relative flex flex-col gap-3.5 py-6 transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:bg-[#FBFAF7]/50 md:grid md:grid-cols-[64px_1.15fr_1fr_52px] md:items-center md:gap-8 md:py-11"
           >
             <div className="flex items-center justify-between md:contents">
               <span className="font-mono-meta text-xs tracking-[0.12em] text-[#6F6A62] transition-colors duration-[var(--duration-fast)] group-hover:text-[#9E733B] md:order-1">

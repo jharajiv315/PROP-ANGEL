@@ -150,12 +150,13 @@ export function AboutIntroSection() {
         const words = row.querySelectorAll<HTMLElement>("[data-row-word]");
 
         const fromLeft = idx % 2 === 0;
+        const slideDist = window.innerWidth < 768 ? 24 : 96;
 
         if (frame) {
           gsap.fromTo(
             frame,
             {
-              x: fromLeft ? -96 : 96,
+              x: fromLeft ? -slideDist : slideDist,
               clipPath: fromLeft
                 ? "inset(0% 100% 0% 0% round 6px)"
                 : "inset(0% 0% 0% 100% round 6px)",
@@ -292,7 +293,7 @@ export function AboutIntroSection() {
     <section
       ref={sectionRef}
       id="intro"
-      className="mx-auto w-full max-w-[1440px] px-5 py-24 sm:px-8 md:py-36 lg:px-12"
+      className="mx-auto w-full max-w-[1440px] overflow-x-clip px-5 py-16 sm:px-8 sm:py-24 md:py-36 lg:px-12"
     >
       {/* Top Dev.UN Studio-style Header: Rotating Circular Stamp + Stepped Split Headline */}
       <div className="grid items-start gap-8 md:grid-cols-12 md:items-center">
@@ -352,7 +353,7 @@ export function AboutIntroSection() {
       </div>
 
       {/* Main Split Rail + Stacked Architectural Rows */}
-      <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-12 lg:gap-12">
+      <div className="mt-10 grid gap-8 md:mt-20 lg:grid-cols-12 lg:gap-12">
         {/* Left Sticky Outlined Brand Watermark Rail */}
         <div className="hidden lg:col-span-2 lg:block">
           <div className="sticky top-28 flex flex-col items-start gap-6">
@@ -394,7 +395,7 @@ export function AboutIntroSection() {
         </div>
 
         {/* Right Column: 4 Smooth Scroll-Linked Photo & Stat Rows */}
-        <div data-about-rows className="flex flex-col gap-14 md:gap-20 lg:col-span-10">
+        <div data-about-rows className="flex flex-col gap-10 overflow-x-clip md:gap-20 lg:col-span-10">
           {STATS.map((stat, idx) => {
             const detail = MILESTONE_DETAILS[stat.label] ?? {
               image: "/images/about-tower.jpg",
@@ -410,7 +411,7 @@ export function AboutIntroSection() {
                 className="group grid items-center gap-7 md:grid-cols-12 md:gap-10 lg:gap-14"
               >
                 {/* Left Architectural Photography with Alternating Left/Right Scrub Reveal & Hover Depth */}
-                <div className="md:col-span-6 lg:col-span-5">
+                <div className="overflow-x-clip md:col-span-6 lg:col-span-5">
                   <div
                     data-row-frame
                     className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#D9D2C6] ring-1 ring-[#141311]/10 transition-[box-shadow,ring-color] duration-500 ease-out will-change-transform group-hover:ring-[#9E733B]/45 group-hover:shadow-[0_24px_54px_-22px_rgba(20,19,17,0.34)]"
@@ -496,7 +497,7 @@ export function AboutIntroSection() {
 
           {/* Bottom Editorial Ledger & CTA */}
           <RiseReveal>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-6 border-t border-[#141311]/15 pt-8">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-5 border-t border-[#141311]/15 pt-7 md:mt-4 md:gap-6 md:pt-8">
               <div className="flex flex-wrap items-center gap-4">
                 <div className="inline-flex items-center gap-3 rounded-full border border-[#141311]/15 px-4 py-2 text-[13px] text-[#6F6A62]">
                   <span>MahaRERA Reg. No.</span>

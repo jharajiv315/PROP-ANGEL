@@ -90,11 +90,11 @@ export function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="w-full overflow-hidden bg-[#121110] pt-20 text-[#EFEAE2] md:pt-28"
+      className="w-full overflow-hidden bg-[#121110] pt-14 text-[#EFEAE2] md:pt-28"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Top Conversion CTA Block */}
-        <div className="pb-14 md:pb-20">
+        <div className="pb-10 md:pb-20">
           <RiseReveal>
             <p className="mb-4 text-sm text-[#EFEAE2]/72">
               Ready to take the next step in Mumbai real estate?
@@ -123,7 +123,7 @@ export function Footer() {
         </div>
 
         {/* Interactive Zunar Dashed-Grid Quick Navigation */}
-        <nav aria-label="Footer navigation" className="pb-14">
+        <nav aria-label="Footer navigation" className="pb-10 md:pb-14">
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {FOOTER_CELLS.map((cell) => (
               <li key={cell.href} className="footer-cell">
@@ -145,7 +145,7 @@ export function Footer() {
         <ArchitecturalDraftRule light />
 
         {/* Clean 4-Column Structured Information Grid */}
-        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[0.9fr_1.3fr_1fr_1fr]">
+        <div className="grid gap-8 py-9 sm:grid-cols-2 md:gap-10 md:py-12 lg:grid-cols-[0.9fr_1.3fr_1fr_1fr]">
           <div className="flex flex-col justify-between gap-4">
             <Link
               href="/"

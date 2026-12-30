@@ -89,7 +89,9 @@ export function SplitLinesReveal({
         stagger,
         ease: "power4.out",
         onComplete: () => {
-          el.textContent = originalText;
+          if (el.isConnected) {
+            el.textContent = originalText;
+          }
         },
         scrollTrigger: immediate
           ? undefined

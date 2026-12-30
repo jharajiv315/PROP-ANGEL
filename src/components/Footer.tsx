@@ -60,7 +60,7 @@ export function Footer() {
             clearProps: "transform,opacity,filter",
             scrollTrigger: {
               trigger: cells[0],
-              start: "top 90%",
+              start: "top 96%",
               once: true,
             },
           }
@@ -73,13 +73,14 @@ export function Footer() {
           { yPercent: 100 },
           {
             yPercent: 0,
-            ease: "none",
-            stagger: 0.035,
+            duration: 0.9,
+            ease: "expo.out",
+            stagger: 0.03,
+            clearProps: "transform",
             scrollTrigger: {
               trigger: word,
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: 0.5,
+              start: "top 98%",
+              once: true,
             },
           }
         );
@@ -217,11 +218,11 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Massive Scroll-Scrubbed PROPANGEL Wordmark */}
+        {/* Massive Scroll-Revealed PROPANGEL Wordmark */}
         <div
           ref={wordRef}
           aria-hidden="true"
-          className="font-display flex justify-center overflow-hidden pb-4 pt-8 text-[clamp(3rem,13.5vw,12.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.02em] text-[#EFEAE2] select-none"
+          className="font-display flex justify-center overflow-hidden pb-6 pt-8 text-[clamp(3rem,13.5vw,12.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.02em] text-[#EFEAE2] select-none"
         >
           {"PROPANGEL".split("").map((char, idx) => (
             <span key={idx} data-footer-char className="inline-block">

@@ -13,8 +13,12 @@ gsap.registerPlugin(ScrollTrigger);
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-// Plays Zunar portal intro on fresh load/refresh; instantaneous on internal SPA back-navigation
+// Plays Zunar portal intro on fresh load/refresh; instantaneous on internal SPA navigation
 let hasPlayedIntroThisSession = false;
+
+export function markIntroPlayedThisSession() {
+  hasPlayedIntroThisSession = true;
+}
 
 const WORDMARK = "PROPANGEL";
 
@@ -128,7 +132,12 @@ export function HeroZunarIntro() {
       }
     };
 
-    if (prefersReduced || hasPlayedIntroThisSession) {
+    const hasTargetHash =
+      typeof window !== "undefined" &&
+      window.location.hash.length > 1 &&
+      window.location.hash !== "#top";
+
+    if (prefersReduced || hasPlayedIntroThisSession || hasTargetHash) {
       hasPlayedIntroThisSession = true;
       setIntroDone((prev) => (prev ? prev : true));
       if (loader) gsap.set(loader, { display: "none" });
@@ -204,9 +213,11 @@ export function HeroZunarIntro() {
       const tl = gsap.timeline({
         defaults: { ease: "power4.out" },
         onComplete: () => {
+          if (!hero.isConnected) return;
           hero.classList.remove("hero-intro-pending");
           hasPlayedIntroThisSession = true;
           setIntroDone(true);
+          ScrollTrigger.refresh();
         },
       });
 
@@ -326,7 +337,7 @@ export function HeroZunarIntro() {
 
     // Failsafe: never leave hero content hidden if intro stalls (slow network)
     const failsafe = window.setTimeout(() => {
-      if (hasPlayedIntroThisSession) return;
+      if (hasPlayedIntroThisSession || !hero.isConnected) return;
       hasPlayedIntroThisSession = true;
       hero.classList.remove("hero-intro-pending");
       gsap.set(portal, {
@@ -348,6 +359,7 @@ export function HeroZunarIntro() {
         { opacity: 1, y: 0, yPercent: 0 }
       );
       startScroll();
+      ScrollTrigger.refresh();
     }, 4800);
 
     return () => {

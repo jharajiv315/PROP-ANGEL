@@ -11,6 +11,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
+import { markIntroPlayedThisSession } from "@/components/HeroZunarIntro";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -92,12 +93,15 @@ export function SmoothScrollProvider({
         return;
       }
       const target = e.target as Element | null;
-      const anchor = target?.closest('a[href^="#"]');
+      const anchor = target?.closest('a[href^="#"], a[href^="/#"]');
       const href = anchor?.getAttribute("href");
-      if (!href || href === "#") return;
-      const el = document.querySelector(href);
+      if (!href || href === "#" || href === "/#") return;
+      if (href.startsWith("/#") && window.location.pathname !== "/") return;
+      const hash = href.startsWith("/#") ? href.slice(1) : href;
+      const el = document.querySelector(hash);
       if (el instanceof HTMLElement) {
         e.preventDefault();
+        lenis.start();
         lenis.scrollTo(el, { duration: 1.35, offset: -20 });
       }
     };
@@ -115,15 +119,38 @@ export function SmoothScrollProvider({
   }, []);
 
   useEffect(() => {
+    // Once the user navigates to any internal page, skip the blocking hero intro on SPA return
+    if (pathname !== "/") {
+      markIntroPlayedThisSession();
+    }
+
+    const hash = window.location.hash;
+    const hashEl =
+      hash && hash.length > 1 ? document.querySelector(hash) : null;
+
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
+      lenisRef.current.start();
+      if (hashEl instanceof HTMLElement) {
+        lenisRef.current.scrollTo(hashEl, { duration: 1.1, offset: -20 });
+      } else {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      }
+    } else if (hashEl instanceof HTMLElement) {
+      hashEl.scrollIntoView({ behavior: "smooth" });
     } else {
       window.scrollTo(0, 0);
     }
-    const timer = window.setTimeout(() => {
+
+    const timer1 = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 120);
-    return () => window.clearTimeout(timer);
+    }, 160);
+    const timer2 = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 520);
+    return () => {
+      window.clearTimeout(timer1);
+      window.clearTimeout(timer2);
+    };
   }, [pathname]);
 
   const scrollTo = useCallback(

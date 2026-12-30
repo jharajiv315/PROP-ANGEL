@@ -305,6 +305,7 @@ export function WhyStackSection() {
                           src={meta.image}
                           alt={meta.alt}
                           fill
+                          loading="eager"
                           sizes="(max-width: 768px) 100vw, 32vw"
                           className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                         />

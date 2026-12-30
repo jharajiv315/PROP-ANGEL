@@ -351,6 +351,7 @@ export default function ContactPage() {
                 src="/images/editorial/contact-corridors.jpg"
                 alt="UMAYA OSIAS — Umaiya Oasis residential architecture at dusk"
                 fill
+                loading="eager"
                 sizes="(max-width: 1440px) 100vw, 1440px"
                 className="object-cover will-change-transform"
                 style={{ transform: "scale(1.18)" }}

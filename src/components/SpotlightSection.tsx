@@ -199,6 +199,7 @@ export function SpotlightSection() {
                       src={ch.image}
                       alt={ch.alt}
                       fill
+                      loading="eager"
                       sizes="(max-width: 1024px) 100vw, 48vw"
                       className="object-cover"
                     />

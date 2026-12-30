@@ -426,6 +426,7 @@ export function AboutIntroSection() {
                           src={detail.image}
                           alt={detail.alt}
                           fill
+                          loading="eager"
                           sizes="(max-width: 768px) 100vw, 42vw"
                           className="object-cover will-change-transform"
                           style={{ transform: "scale(1.16)" }}

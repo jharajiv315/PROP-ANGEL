@@ -179,6 +179,7 @@ export default async function ProjectDetailPage({
                         src={img}
                         alt={`${project.name} interior view ${i + 1}`}
                         fill
+                        loading="eager"
                         sizes="(max-width: 768px) 100vw, 58vw"
                         className="object-cover will-change-transform"
                         style={{ transform: "scale(1.14)" }}
@@ -329,6 +330,7 @@ export default async function ProjectDetailPage({
                     src={nextProject.image}
                     alt={nextProject.name}
                     fill
+                    loading="eager"
                     sizes="(max-width: 1440px) 100vw, 1440px"
                     className="object-cover will-change-transform"
                     style={{ transform: "scale(1.12)" }}

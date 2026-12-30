@@ -199,6 +199,7 @@ export default function ProjectsPage() {
                         src={item.image}
                         alt={`${item.name} — ${item.location}`}
                         fill
+                        loading="eager"
                         sizes="(max-width: 1024px) 100vw, 58vw"
                         className="object-cover will-change-transform"
                         style={{ transform: "scale(1.14)" }}
@@ -301,6 +302,7 @@ export default function ProjectsPage() {
                         src={item.image}
                         alt={`${item.name} — ${item.location}`}
                         fill
+                        loading="eager"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover will-change-transform"
                         style={{ transform: "scale(1.12)" }}

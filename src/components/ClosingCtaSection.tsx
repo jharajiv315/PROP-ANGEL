@@ -48,6 +48,7 @@ export function ClosingCtaSection() {
             src="/images/editorial/closing-banner.jpg"
             alt="JP Infra Endgame illuminated residential tower along Mira Road palm avenue at dusk"
             fill
+            loading="eager"
             sizes="100vw"
             className="object-cover object-center will-change-transform"
             style={{ transform: "scale(1.18)" }}

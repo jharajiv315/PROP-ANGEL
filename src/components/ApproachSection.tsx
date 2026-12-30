@@ -166,6 +166,7 @@ export function ApproachSection() {
               src={srv.image}
               alt=""
               fill
+              loading="eager"
               sizes="220px"
               className={`object-cover transition-opacity duration-300 ${
                 hoveredIdx === idx ? "opacity-100" : "opacity-0"

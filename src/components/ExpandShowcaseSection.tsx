@@ -103,6 +103,7 @@ export function ExpandShowcaseSection() {
           src="/images/editorial/showcase-interior.jpg"
           alt="KALPATARU Srishti Namaah sunlit living and dining interior overlooking Mira Road"
           fill
+          loading="eager"
           sizes="100vw"
           className="object-cover object-center will-change-transform"
         />

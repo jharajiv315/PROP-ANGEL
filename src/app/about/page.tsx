@@ -226,6 +226,7 @@ export default function AboutPage() {
                   src={card.img}
                   alt={card.k}
                   fill
+                  loading="eager"
                   sizes="(max-width: 768px) 100vw, 48vw"
                   className="object-cover will-change-transform"
                   style={{ transform: "scale(1.14)" }}
@@ -356,6 +357,7 @@ export default function AboutPage() {
                 src="/images/editorial/about-rera.jpg"
                 alt="MAYFAIR Codename Coral sculptural arrival lobby"
                 fill
+                loading="eager"
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover will-change-transform"
                 style={{ transform: "scale(1.14)" }}

@@ -136,7 +136,7 @@ export default function ProjectsPage() {
               new-launch towers and boutique commercial hubs.
             </p>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex shrink-0 flex-wrap gap-2">
               {(["All", "Residential", "Commercial"] as const).map((tab) => (
                 <button
                   key={tab}

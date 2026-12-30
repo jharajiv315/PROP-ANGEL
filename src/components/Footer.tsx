@@ -73,9 +73,9 @@ export function Footer() {
           { yPercent: 100 },
           {
             yPercent: 0,
-            duration: 0.9,
+            duration: 0.72,
             ease: "expo.out",
-            stagger: 0.03,
+            stagger: 0.02,
             clearProps: "transform",
             scrollTrigger: {
               trigger: word,

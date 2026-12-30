@@ -456,7 +456,7 @@ export function HeroZunarIntro() {
             </h1>
           </div>
 
-          <p className="hero-side-item relative z-10 mx-auto mt-2.5 max-w-[30ch] text-center text-[13.5px] leading-[1.45] text-[#5C574F] md:hidden">
+          <p className="hero-side-item relative z-10 mx-auto mt-2.5 max-w-[34ch] text-center text-[13.5px] leading-[1.45] text-[#5C574F] lg:hidden">
             MahaRERA-registered advisory · 15+ years across Mumbai
           </p>
 
@@ -491,7 +491,7 @@ export function HeroZunarIntro() {
                 width={420}
                 height={551}
                 priority
-                className="hero-building relative block aspect-[420/551] h-[min(69svh,154vw)] w-auto max-w-none select-none object-contain drop-shadow-[0_24px_34px_rgba(32,24,14,0.16)] sm:h-[min(71vh,70vw)]"
+                className="hero-building relative block aspect-[420/551] h-[min(64svh,126vw)] w-auto max-w-none select-none object-contain drop-shadow-[0_24px_34px_rgba(32,24,14,0.16)] sm:h-[min(64svh,80vw)] lg:h-[min(66vh,54vw)] xl:h-[min(71vh,68vw)]"
               />
             </div>
           </div>
@@ -507,8 +507,8 @@ export function HeroZunarIntro() {
           />
 
           {/* Bottom-Left Editorial Copy + CTA */}
-          <div className="absolute bottom-6 left-5 right-5 z-30 flex flex-col items-center text-center md:bottom-12 md:left-12 md:right-auto md:max-w-[280px] md:items-start md:text-left">
-            <p className="hero-side-item mb-5 hidden text-[15px] leading-relaxed text-[#2B2926] md:block">
+          <div className="absolute bottom-6 left-5 right-5 z-30 flex flex-col items-center text-center lg:bottom-12 lg:left-12 lg:right-auto lg:max-w-[240px] xl:max-w-[280px] lg:items-start lg:text-left">
+            <p className="hero-side-item mb-5 hidden text-[14.5px] leading-relaxed text-[#2B2926] xl:text-[15px] lg:block">
               MahaRERA-registered advisory led by Pardeep Madhyani. Buy, sell,
               rent, and invest across Mumbai.
             </p>
@@ -520,7 +520,7 @@ export function HeroZunarIntro() {
           </div>
 
           {/* Bottom-Right Facts & Smooth Scroll Cue */}
-          <div className="absolute bottom-6 right-5 z-30 hidden flex-col items-end gap-4 sm:bottom-10 sm:right-8 md:bottom-12 md:right-12 md:flex">
+          <div className="absolute bottom-6 right-5 z-30 hidden flex-col items-end gap-4 lg:bottom-12 lg:right-12 lg:flex">
             <ul className="hero-side-item flex items-center text-[13px] font-medium text-[#2B2926]">
               <li>MahaRERA A51700042696</li>
               <li className="before:mx-3.5 before:inline-block before:h-3 before:w-[1px] before:bg-current before:opacity-30 before:align-middle before:content-['']">

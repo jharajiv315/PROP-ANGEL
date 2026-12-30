@@ -131,9 +131,12 @@ export function HeroZunarIntro() {
       hasPlayedIntroThisSession = true;
       setIntroDone(true);
       if (loader) gsap.set(loader, { display: "none" });
-      gsap.set([flash1Ref.current, flash2Ref.current, flash3Ref.current], {
-        display: "none",
-      });
+      const flashEls = [
+        flash1Ref.current,
+        flash2Ref.current,
+        flash3Ref.current,
+      ].filter(Boolean) as HTMLElement[];
+      if (flashEls.length) gsap.set(flashEls, { display: "none" });
       gsap.set(portal, { clearProps: "all" });
       startScroll();
 

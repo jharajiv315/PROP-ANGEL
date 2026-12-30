@@ -393,7 +393,7 @@ export function HeroZunarIntro() {
           className="pointer-events-none absolute inset-0 z-50"
         >
           <Image
-            src="/images/flash-1.jpg"
+            src="/images/editorial/intro-1.jpg"
             alt=""
             fill
             priority
@@ -407,7 +407,7 @@ export function HeroZunarIntro() {
           className="pointer-events-none absolute inset-0 z-40"
         >
           <Image
-            src="/images/flash-2.jpg"
+            src="/images/editorial/intro-2.jpg"
             alt=""
             fill
             priority
@@ -421,7 +421,7 @@ export function HeroZunarIntro() {
           className="pointer-events-none absolute inset-0 z-30"
         >
           <Image
-            src="/images/flash-3.jpg"
+            src="/images/editorial/intro-3.jpg"
             alt=""
             fill
             priority

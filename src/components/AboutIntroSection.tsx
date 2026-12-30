@@ -22,26 +22,26 @@ interface MilestoneMedia {
 
 const MILESTONE_DETAILS: Record<string, MilestoneMedia> = {
   "Years of expertise": {
-    image: "/images/about-tower.jpg",
-    alt: "Residential high-rise facade with curved glass balconies in Mumbai",
+    image: "/images/editorial/about-expertise.jpg",
+    alt: "SANGHVI Skygreens cantilevered balconies and green facade in Mira Road",
     description:
       "Over 15 years of hands-on advisory led by founder Pardeep Madhyani across Mira Road, Thane, Andheri, Navi Mumbai, and South Mumbai.",
   },
   "Broker network": {
-    image: "/images/interior-lounge.jpg",
-    alt: "Minimalist residential lounge interior with warm timber and stone finishes",
+    image: "/images/editorial/about-network.jpg",
+    alt: "Aerial view of MAYFAIR Codename Coral and surrounding Mira Road skyline",
     description:
       "Active co-broking across 3,200+ Mumbai brokers connects buyers, tenants, and sellers to verified units beyond single-office inventory.",
   },
   "Happy clients": {
-    image: "/images/interior-living.jpg",
-    alt: "Sunlit living space in a contemporary Mumbai apartment",
+    image: "/images/editorial/about-clients.jpg",
+    alt: "KALPATARU Srishti Namaah sunlit living and dining residence interior",
     description:
       "End-to-end representation covering site inspections, documented pricing negotiations, loan coordination, and final registration.",
   },
   "RERA compliant": {
-    image: "/images/interior-lobby.jpg",
-    alt: "Double-height architectural residential tower entrance lobby",
+    image: "/images/editorial/about-rera.jpg",
+    alt: "MAYFAIR Codename Coral sculptural arrival canopy and glass lobby entrance",
     description:
       "Registered under MahaRERA No. A51700042696. Every recommended project goes through public RERA filing and title checks upfront.",
   },
@@ -398,8 +398,8 @@ export function AboutIntroSection() {
         <div data-about-rows className="flex flex-col gap-10 overflow-x-clip md:gap-20 lg:col-span-10">
           {STATS.map((stat, idx) => {
             const detail = MILESTONE_DETAILS[stat.label] ?? {
-              image: "/images/about-tower.jpg",
-              alt: "PropAngel architectural residential development",
+              image: "/images/editorial/about-expertise.jpg",
+              alt: "PropAngel architectural residential development in Mira Road",
               description:
                 "Verified Mumbai real estate advisory with documented terms.",
             };

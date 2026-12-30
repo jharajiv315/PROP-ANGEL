@@ -101,7 +101,7 @@ export const SERVICES = [
     num: "01",
     title: "Buy Property",
     text: "Verified homes and commercial spaces matched to your budget, location, and timeline.",
-    image: "/images/interior-living.jpg",
+    image: "/images/editorial/about-clients.jpg",
   },
   {
     num: "02",
@@ -113,13 +113,13 @@ export const SERVICES = [
     num: "03",
     title: "Rent Property",
     text: "Screened rental apartments and commercial units for families and working professionals.",
-    image: "/images/interior-bedroom.jpg",
+    image: "/images/editorial/why-oversight.jpg",
   },
   {
     num: "04",
     title: "Investment Guidance",
     text: "Clear yield and appreciation numbers across high-growth Mumbai corridors.",
-    image: "/images/jp-north.jpg",
+    image: "/images/editorial/why-reach.jpg",
   },
 ];
 

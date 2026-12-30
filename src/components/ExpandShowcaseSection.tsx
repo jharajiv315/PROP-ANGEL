@@ -100,15 +100,15 @@ export function ExpandShowcaseSection() {
       >
         <Image
           ref={imgRef}
-          src="/images/interior-living.jpg"
-          alt="Sunlit architectural living room with full-height glazing"
+          src="/images/editorial/showcase-interior.jpg"
+          alt="KALPATARU Srishti Namaah sunlit living and dining interior overlooking Mira Road"
           fill
           sizes="100vw"
           className="object-cover object-center will-change-transform"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-black/15 to-black/65"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-black/25 to-black/70"
         />
 
         <div className="absolute inset-x-5 bottom-10 z-10 mx-auto flex max-w-[1440px] flex-col justify-between gap-5 text-[#FBFAF7] sm:inset-x-8 md:bottom-[12vh] md:flex-row md:items-end md:gap-6 md:px-4">

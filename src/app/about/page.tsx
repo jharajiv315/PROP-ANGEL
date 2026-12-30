@@ -72,8 +72,8 @@ export default function AboutPage() {
             <div className="relative h-full w-full">
               <Image
                 data-parallax-media
-                src="/images/jp-north.jpg"
-                alt="Mumbai high-rise residential skyline"
+                src="/images/editorial/about-hero.jpg"
+                alt="SANGHVI Skygreens architectural glass street arrival in Mira Road"
                 fill
                 priority
                 sizes="(max-width: 1440px) 100vw, 1440px"
@@ -353,8 +353,8 @@ export default function AboutPage() {
             >
               <Image
                 data-parallax-media
-                src="/images/interior-lobby.jpg"
-                alt="Luxury residential lobby"
+                src="/images/editorial/about-rera.jpg"
+                alt="MAYFAIR Codename Coral sculptural arrival lobby"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover will-change-transform"

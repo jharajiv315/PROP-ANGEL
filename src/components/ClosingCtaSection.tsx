@@ -45,8 +45,8 @@ export function ClosingCtaSection() {
         >
           <Image
             data-parallax-media
-            src="/images/testimonial-banner.jpg"
-            alt="Illuminated modern residential architecture at dusk"
+            src="/images/editorial/closing-banner.jpg"
+            alt="JP Infra Endgame illuminated residential tower along Mira Road palm avenue at dusk"
             fill
             sizes="100vw"
             className="object-cover object-center will-change-transform"

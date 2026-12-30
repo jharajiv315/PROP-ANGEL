@@ -56,7 +56,7 @@ export function SpotlightSection() {
       title: "Podium leisure and landscaped arrival",
       body: "Designed around multi-level podium parking, landscaped green avenues, and thoughtfully planned residential layouts in Mira Road East.",
       specLine: "Landscaped Avenue  ·  Podium Amenities  ·  Open Views",
-      image: spotlightProject.gallery[1] ?? spotlightProject.gallery[0] ?? "/images/interior-living.jpg",
+      image: spotlightProject.gallery[1] ?? spotlightProject.gallery[0] ?? "/images/editorial/showcase-interior.jpg",
       alt: `${spotlightProject.name} landscaped avenue and dusk elevation`,
       frameLabel: "Avenue & podium perspective",
     },
@@ -68,7 +68,7 @@ export function SpotlightSection() {
         spotlightProject.overview[1] ??
         "Well connected across Mira Road East with quick access to the Western Express Highway, upcoming Metro stations, schools, and daily retail.",
       specLine: `${spotlightProject.location}  ·  Highway & Metro Access`,
-      image: spotlightProject.gallery[2] ?? spotlightProject.gallery[1] ?? "/images/interior-lounge.jpg",
+      image: spotlightProject.gallery[2] ?? spotlightProject.gallery[1] ?? "/images/editorial/about-rera.jpg",
       alt: `${spotlightProject.name} residential facade perspective`,
       frameLabel: "Tower & skyline perspective",
     },

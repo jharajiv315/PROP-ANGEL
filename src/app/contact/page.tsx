@@ -348,8 +348,8 @@ export default function ContactPage() {
             <div className="relative h-full w-full">
               <Image
                 data-parallax-media
-                src="/images/palace-gold.jpg"
-                alt="Modern luxury residential architecture"
+                src="/images/editorial/contact-corridors.jpg"
+                alt="UMAYA OSIAS — Umaiya Oasis residential architecture at dusk"
                 fill
                 sizes="(max-width: 1440px) 100vw, 1440px"
                 className="object-cover will-change-transform"

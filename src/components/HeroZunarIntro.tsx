@@ -314,7 +314,21 @@ export function HeroZunarIntro() {
       bindScrollAndPointerParallax();
     }, hero);
 
+    // Failsafe: never leave hero content hidden if intro stalls (slow network)
+    const failsafe = window.setTimeout(() => {
+      hasPlayedIntroThisSession = true;
+      setIntroDone(true);
+      gsap.set(
+        hero.querySelectorAll(
+          ".hero-building,.hero-tag,.hero-side-item,.hero-word-char,header"
+        ),
+        { opacity: 1, y: 0, yPercent: 0 }
+      );
+      startScroll();
+    }, 4500);
+
     return () => {
+      window.clearTimeout(failsafe);
       removePointer();
       ctx.revert();
       startScroll();

@@ -43,6 +43,7 @@ export default function ProjectsPage() {
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>("[data-more-card]", grid);
+      if (!cards.length) return;
       const frames = gsap.utils.toArray<HTMLElement>("[data-more-frame]", grid);
       const settles = gsap.utils.toArray<HTMLElement>("[data-more-settle]", grid);
       const medias = gsap.utils.toArray<HTMLElement>("[data-more-media]", grid);
@@ -158,6 +159,16 @@ export default function ProjectsPage() {
       {/* Flagship Alternating Rows */}
       <section className="mx-auto w-full max-w-[1440px] px-5 py-20 sm:px-8 md:py-28 lg:px-12">
         <div className="space-y-24 md:space-y-32">
+          {detailed.length === 0 && more.length === 0 && (
+            <div className="rounded-[24px] border border-[#141311]/12 bg-[#FBFAF7] p-10 text-center">
+              <p className="font-display text-2xl text-[#141311]">
+                No {filter.toLowerCase()} listings are currently displayed.
+              </p>
+              <p className="mt-2 text-sm text-[#6F6A62]">
+                Select All to view our 10 active developments across Mira Road.
+              </p>
+            </div>
+          )}
           {detailed.map((item, idx) => (
             <motion.article
               key={item.slug}
@@ -202,7 +213,8 @@ export default function ProjectsPage() {
 
               <div className="lg:col-span-5">
                 <span className="font-mono-meta mb-3 block text-xs tracking-wider text-[#6F6A62]">
-                  0{idx + 1} / 0{detailed.length}
+                  {String(idx + 1).padStart(2, "0")} /{" "}
+                  {String(detailed.length).padStart(2, "0")}
                 </span>
                 <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-light leading-[1.02] tracking-[-0.04em] text-[#141311]">
                   {item.name}

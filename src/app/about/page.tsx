@@ -206,12 +206,12 @@ export default function AboutPage() {
           {[
             {
               k: "Our Vision",
-              img: "/images/suntek.jpg",
+              img: "/images/properties/sunteck-1.jpg",
               t: "Make every residential and commercial transaction across Mira Road and Mumbai verifiable in writing, from first site walkthrough to registration.",
             },
             {
               k: "Our Mission",
-              img: "/images/mayfair.jpg",
+              img: "/images/properties/mayfair-1.jpg",
               t: "Connect buyers, owners, and builders across our 3,200+ broker network with checked project filings, clear fee terms, and direct senior accountability.",
             },
           ].map((card) => (

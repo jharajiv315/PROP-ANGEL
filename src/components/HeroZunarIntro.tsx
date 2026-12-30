@@ -81,9 +81,9 @@ export function HeroZunarIntro() {
         },
       });
 
-      scrollTl
-        .to(wordWrap, { yPercent: 60, ease: "none" }, 0)
-        .to(
+      scrollTl.to(wordWrap, { yPercent: 60, ease: "none" }, 0);
+      if (wordChars.length) {
+        scrollTl.to(
           wordChars,
           {
             x: (i: number) => (i - (wordChars.length - 1) / 2) * 16,
@@ -91,8 +91,9 @@ export function HeroZunarIntro() {
             ease: "none",
           },
           0
-        )
-        .to(stage, { yPercent: -13, scale: 1.06, ease: "none" }, 0);
+        );
+      }
+      scrollTl.to(stage, { yPercent: -13, scale: 1.06, ease: "none" }, 0);
 
       if (tagEl) {
         scrollTl.to(tagEl, { yPercent: -140, opacity: 0, ease: "none" }, 0);
@@ -129,7 +130,7 @@ export function HeroZunarIntro() {
 
     if (prefersReduced || hasPlayedIntroThisSession) {
       hasPlayedIntroThisSession = true;
-      setIntroDone(true);
+      setIntroDone((prev) => (prev ? prev : true));
       if (loader) gsap.set(loader, { display: "none" });
       const flashEls = [
         flash1Ref.current,
@@ -455,7 +456,7 @@ export function HeroZunarIntro() {
             >
               <Image
                 src="/images/hero-building.webp"
-                alt="Modern residential tower with white stone cladding, charcoal brick facade, and cantilevered glass balconies"
+                alt="Modern sandstone-and-glass residential high-rise tower cutout"
                 width={420}
                 height={551}
                 priority

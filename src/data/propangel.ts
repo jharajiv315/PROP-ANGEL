@@ -107,7 +107,7 @@ export const SERVICES = [
     num: "02",
     title: "Sell Property",
     text: "Realistic pricing, qualified buyer visits, and complete paperwork through closing.",
-    image: "/images/suntek.jpg",
+    image: "/images/properties/sunteck-1.jpg",
   },
   {
     num: "03",

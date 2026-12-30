@@ -23,24 +23,11 @@ const useIsomorphicLayoutEffect =
 type CategoryTab = "All" | "Residential" | "Commercial" | "Ready to Move";
 
 function buildMetaSpecs(item: PropertyItem): string[] {
-  const specs: string[] = [];
-  if (item.facts.length >= 2) {
-    const first = item.facts[0]?.value;
-    const second = item.facts[1]?.value;
-    if (first && item.facts[0].label !== "Location") specs.push(first);
-    if (second && !second.includes("Cr")) specs.push(second);
-  }
-  if (item.facts.length >= 3 && item.slug === "jp-connect") {
-    specs.splice(0, specs.length, "Office & Retail", "295 – 436 sq. ft.", "1.03 Acres");
-  } else if (item.slug === "kalpataru-srishti") {
-    specs.splice(0, specs.length, "1, 2 & 3 BHK", "394 – 878 sq. ft.", "9.36 Acres");
-  } else if (item.slug === "the-palace-gold") {
-    specs.splice(0, specs.length, "2, 3 & 4 Bed", "WEH, Mira Road (E)", "Luxury Tower");
-  } else if (item.slug === "jp-north-garden-city") {
-    specs.splice(0, specs.length, "1, 2 & 3 BHK", "3 Clubhouses", "Kashimira");
-  }
-  if (specs.length === 0) {
-    specs.push(item.type, item.location);
+  const specs: string[] = [item.type, item.location];
+  for (const fact of item.facts) {
+    if (fact.value && !specs.includes(fact.value)) {
+      specs.push(fact.value);
+    }
   }
   return specs.slice(0, 3);
 }
@@ -192,6 +179,7 @@ export function FeaturedPropertiesSection() {
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>(".pcard-reveal", grid);
+      if (!cards.length) return;
       const imgs = gsap.utils.toArray<HTMLElement>(".pcard-parallax-img", grid);
 
       // Staggered card & architectural image curtain-in + scale-settle reveals
@@ -348,16 +336,28 @@ export function FeaturedPropertiesSection() {
         ref={gridRef}
         className="grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-3"
       >
-        {items.map((item) => (
-          <FeaturedConceptCard key={item.slug} item={item} />
-        ))}
+        {items.length > 0 ? (
+          items.map((item) => (
+            <FeaturedConceptCard key={item.slug} item={item} />
+          ))
+        ) : (
+          <div className="col-span-full rounded-[20px] border border-[#141311]/12 bg-[#FBFAF7] p-8 text-center">
+            <p className="font-display text-xl text-[#141311]">
+              No listings match the {activeTab} filter right now.
+            </p>
+            <p className="mt-2 text-sm text-[#6F6A62]">
+              Select All to browse our 10 active developments, or contact our
+              advisory team for off-market inventory.
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Bottom View All Bar */}
       <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-[#141311]/14 pt-7 sm:flex-row sm:items-center md:mt-16 md:pt-8">
         <p className="text-sm text-[#6F6A62]">
           Showing {items.length} of {PROPERTIES.length} active addresses across
-          Mira Road and Mira-Bhayandar, including Mayfair &amp; Sanghavi.
+          Mira Road and Mira-Bhayandar.
         </p>
         <MagneticButton to="/projects" variant="dark" size="md">
           View all {PROPERTIES.length} projects

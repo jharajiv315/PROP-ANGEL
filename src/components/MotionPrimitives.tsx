@@ -77,6 +77,7 @@ export function SplitLinesReveal({
       .join("");
 
     const lineNodes = el.querySelectorAll(".split-line");
+    if (!lineNodes.length) return;
     const ctx = gsap.context(() => {
       gsap.set(lineNodes, { yPercent: 108, opacity: 0.15, filter: "blur(3px)" });
       gsap.to(lineNodes, {
@@ -526,6 +527,7 @@ export function ScrubWords({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const wordNodes = el.querySelectorAll("[data-scrub-word]");
+    if (!wordNodes.length) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         wordNodes,

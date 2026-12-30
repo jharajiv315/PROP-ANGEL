@@ -28,8 +28,8 @@ const FOOTER_CELLS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
-  { label: "The Palace Gold", href: "/projects/the-palace-gold" },
-  { label: "JP Connect", href: "/projects/jp-connect" },
+  { label: "JP Infra Endgame", href: "/projects/jp-infra-endgame" },
+  { label: "SUNTECK Sky Park", href: "/projects/sunteck" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -67,21 +67,23 @@ export function Footer() {
         );
       }
 
-      gsap.fromTo(
-        chars,
-        { yPercent: 100 },
-        {
-          yPercent: 0,
-          ease: "none",
-          stagger: 0.035,
-          scrollTrigger: {
-            trigger: word,
-            start: "top bottom",
-            end: "bottom bottom",
-            scrub: 0.5,
-          },
-        }
-      );
+      if (chars.length) {
+        gsap.fromTo(
+          chars,
+          { yPercent: 100 },
+          {
+            yPercent: 0,
+            ease: "none",
+            stagger: 0.035,
+            scrollTrigger: {
+              trigger: word,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
     }, footer);
 
     return () => ctx.revert();

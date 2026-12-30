@@ -37,38 +37,40 @@ export function SpotlightSection() {
   const [activeChapter, setActiveChapter] = useState(0);
   const { scrollTo } = useSmoothScroll();
 
-  const palace = PROPERTIES[0];
+  const spotlightProject = PROPERTIES[0];
 
   const chapters: SpotlightChapter[] = [
     {
       num: "01",
       eyebrow: "Residences",
-      title: "Spacious 2, 3 & 4 bed plans",
-      body: palace.overview[0],
-      specLine: "2, 3 & 4 Bed Residences  ·  Open City Views",
-      image: palace.image,
-      alt: "The Palace Gold architectural facade off Western Express Highway",
-      frameLabel: "Exterior facade, Western Express Highway",
+      title: "Contemporary residential tower living",
+      body: spotlightProject.overview[0],
+      specLine: `${spotlightProject.location}  ·  ${spotlightProject.type}  ·  MahaRERA Verified`,
+      image: spotlightProject.image,
+      alt: `${spotlightProject.name} exterior tower elevation`,
+      frameLabel: "Exterior architectural elevation",
     },
     {
       num: "02",
-      eyebrow: "Amenities",
-      title: "Podium leisure and fitness deck",
-      body: "Amenities sit at podium level with a double-height arrival lobby, landscaped open deck, indoor lounge, and fitness studio.",
-      specLine: "Skyline Viewing Deck  ·  Double-Height Lobby  ·  Fitness Studio",
-      image: palace.gallery[0] ?? "/images/interior-living.jpg",
-      alt: "The Palace Gold sunlit living interior and natural timber finishes",
-      frameLabel: "Interior residence gallery",
+      eyebrow: "Architecture",
+      title: "Podium leisure and landscaped arrival",
+      body: "Designed around multi-level podium parking, landscaped green avenues, and thoughtfully planned residential layouts in Mira Road East.",
+      specLine: "Landscaped Avenue  ·  Podium Amenities  ·  Open Views",
+      image: spotlightProject.gallery[1] ?? spotlightProject.gallery[0] ?? "/images/interior-living.jpg",
+      alt: `${spotlightProject.name} landscaped avenue and dusk elevation`,
+      frameLabel: "Avenue & podium perspective",
     },
     {
       num: "03",
       eyebrow: "Connectivity",
       title: "Direct highway access across Mumbai",
-      body: palace.overview[1],
-      specLine: "WEH, Mira Road (E)  ·  24×7 Security",
-      image: palace.gallery[2] ?? "/images/interior-lounge.jpg",
-      alt: "The Palace Gold indoor lounge and resident arrival lobby",
-      frameLabel: "Podium deck & indoor lounge",
+      body:
+        spotlightProject.overview[1] ??
+        "Well connected across Mira Road East with quick access to the Western Express Highway, upcoming Metro stations, schools, and daily retail.",
+      specLine: `${spotlightProject.location}  ·  Highway & Metro Access`,
+      image: spotlightProject.gallery[2] ?? spotlightProject.gallery[1] ?? "/images/interior-lounge.jpg",
+      alt: `${spotlightProject.name} residential facade perspective`,
+      frameLabel: "Tower & skyline perspective",
     },
   ];
 
@@ -134,7 +136,7 @@ export function SpotlightSection() {
     <section
       ref={sectionRef}
       id="spotlight"
-      aria-label="The Palace Gold Spotlight"
+      aria-label={`${spotlightProject.name} Spotlight`}
       className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 md:py-36 lg:px-12"
     >
       {/* Top Editorial Header Row */}
@@ -142,11 +144,11 @@ export function SpotlightSection() {
         <div className="max-w-2xl">
           <RiseReveal>
             <p className="font-display mb-3 text-lg italic text-[#6F6A62] sm:text-xl">
-              Now introducing · {palace.name}
+              Now introducing · {spotlightProject.name}
             </p>
           </RiseReveal>
           <SplitLinesReveal
-            text={palace.tagline}
+            text={spotlightProject.tagline}
             as="h2"
             className="font-display text-[clamp(2.5rem,5.4vw,5.1rem)] font-normal leading-[0.96] tracking-[-0.045em] text-[#141311]"
           />
@@ -157,10 +159,10 @@ export function SpotlightSection() {
           className="flex flex-col items-start gap-1.5 lg:items-end lg:text-right"
         >
           <span className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#6F6A62]">
-            {palace.location}
+            {spotlightProject.location}
           </span>
           <span className="font-display text-2xl font-normal tracking-[-0.03em] text-[#141311] sm:text-3xl">
-            {palace.priceLabel}
+            {spotlightProject.priceLabel}
           </span>
         </RiseReveal>
       </div>
@@ -323,7 +325,7 @@ export function SpotlightSection() {
           {/* Open Architectural Fact Strip & Actions */}
           <div className="border-t border-[#141311]/15 pt-8">
             <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-              {palace.facts.map((fact, idx) => (
+              {spotlightProject.facts.map((fact, idx) => (
                 <RiseReveal key={fact.label} delay={0.05 * idx} y={12}>
                   <dt className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#6F6A62]">
                     {fact.label}
@@ -338,17 +340,19 @@ export function SpotlightSection() {
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#141311]/12 pt-7">
               <div className="flex flex-wrap items-center gap-3.5">
                 <MagneticButton
-                  to={`/projects/${palace.slug}`}
+                  to={`/projects/${spotlightProject.slug}`}
                   variant="dark"
                   size="md"
                 >
                   View residences
                 </MagneticButton>
-                <MagneticButton href={palace.enquireUrl} variant="ghost" size="md">
+                <MagneticButton href={spotlightProject.enquireUrl} variant="ghost" size="md">
                   Enquire
                 </MagneticButton>
               </div>
-              <p className="text-xs text-[#6F6A62]">{palace.note}</p>
+              {spotlightProject.note && (
+                <p className="text-xs text-[#6F6A62]">{spotlightProject.note}</p>
+              )}
             </div>
           </div>
         </div>

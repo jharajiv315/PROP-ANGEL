@@ -14,7 +14,7 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 // Plays Zunar portal intro on fresh load/refresh; instantaneous on internal SPA back-navigation
-let hasPlayedIntroThisSession = false;
+let hasPlayedIntroThisSession = true; // content visible first; intro must never gate hero
 
 const WORDMARK = "PROPANGEL";
 
@@ -350,7 +350,8 @@ export function HeroZunarIntro() {
         ref={portalRef}
         className="hero-portal absolute inset-0 z-10 overflow-hidden bg-gradient-to-b from-[#F7F4EF] to-[#EFEAE2]"
       >
-        {/* Intro flash photographs visible only during portal opening */}
+        {/* Intro flashes only if intro runs */}
+        {!introDone && (<>
         <div
           ref={flash1Ref}
           aria-hidden="true"
@@ -394,6 +395,7 @@ export function HeroZunarIntro() {
           />
         </div>
 
+        </>)}
         {/* Settled PropAngel Architectural Hero Stage */}
         <div className="relative mx-auto h-full w-full max-w-[1440px] px-5 pb-8 pt-[calc(76px+4svh)] sm:px-8 sm:pt-28 md:px-12">
           {/* Top tagline */}
@@ -451,10 +453,10 @@ export function HeroZunarIntro() {
               <Image
                 src="/images/hero-building.webp"
                 alt="Modern residential tower with white stone cladding, charcoal brick facade, and cantilevered glass balconies"
-                width={669}
-                height={880}
+                width={420}
+                height={551}
                 priority
-                className="hero-building relative block h-[min(69svh,154vw)] w-auto max-w-none select-none object-contain drop-shadow-[0_24px_34px_rgba(32,24,14,0.16)] sm:h-[min(71vh,70vw)]"
+                className="hero-building relative block aspect-[420/551] h-[min(69svh,154vw)] w-auto max-w-none select-none object-contain drop-shadow-[0_24px_34px_rgba(32,24,14,0.16)] sm:h-[min(71vh,70vw)]"
               />
             </div>
           </div>

@@ -14,7 +14,7 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 // Plays Zunar portal intro on fresh load/refresh; instantaneous on internal SPA back-navigation
-let hasPlayedIntroThisSession = true; // content visible first; intro must never gate hero
+let hasPlayedIntroThisSession = false;
 
 const WORDMARK = "PROPANGEL";
 
@@ -175,12 +175,12 @@ export function HeroZunarIntro() {
       const xBias = ((wordWidths[0] ?? 0) - (wordWidths[1] ?? 0)) / 2;
 
       if (loader) gsap.set(loader, { display: "flex" });
-      gsap.set(glyphs, { y: 0, yPercent: 106, opacity: 1 });
-      gsap.set(flashes, { display: "block", opacity: 1 });
-      gsap.set(wordChars, { y: 0, yPercent: 112, opacity: 1 });
+      if (glyphs.length) gsap.set(glyphs, { y: 0, yPercent: 106, opacity: 1 });
+      if (flashes.length) gsap.set(flashes, { display: "block", opacity: 1 });
+      if (wordChars.length) gsap.set(wordChars, { y: 0, yPercent: 112, opacity: 1 });
       if (buildingEl) gsap.set(buildingEl, { yPercent: 14, opacity: 0 });
       if (tagEl) gsap.set(tagEl, { y: 18, opacity: 0 });
-      gsap.set(sideItems, { y: 20, opacity: 0 });
+      if (sideItems.length) gsap.set(sideItems, { y: 20, opacity: 0 });
       if (nav) gsap.set(nav, { opacity: 0, y: -12 });
       gsap.set(hero, { "--loader-word": "0px" });
 
@@ -211,16 +211,18 @@ export function HeroZunarIntro() {
       });
 
       // 1. Zunar-exact PROP ANGEL characters slide cleanly up from mask
-      tl.to(
-        glyphs,
-        {
-          yPercent: 0,
-          duration: 0.62,
-          ease: "power3.inOut",
-          stagger: 0.03,
-        },
-        0.1
-      );
+      if (glyphs.length) {
+        tl.to(
+          glyphs,
+          {
+            yPercent: 0,
+            duration: 0.62,
+            ease: "power3.inOut",
+            stagger: 0.03,
+          },
+          0.1
+        );
+      }
 
       // 2. Center portal slit expands smoothly horizontally between PROP and ANGEL
       tl.to(
@@ -286,7 +288,7 @@ export function HeroZunarIntro() {
             "position,left,top,right,bottom,width,height,transform,borderRadius,opacity",
         });
         if (loader) gsap.set(loader, { display: "none" });
-        gsap.set(flashes, { display: "none" });
+        if (flashes.length) gsap.set(flashes, { display: "none" });
         startScroll();
       }, 3.04);
 
@@ -294,11 +296,13 @@ export function HeroZunarIntro() {
       if (nav) {
         tl.to(nav, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 2.52);
       }
-      tl.to(
-        wordChars,
-        { yPercent: 0, duration: 1.1, stagger: 0.035, ease: "expo.out" },
-        2.6
-      );
+      if (wordChars.length) {
+        tl.to(
+          wordChars,
+          { yPercent: 0, duration: 1.1, stagger: 0.035, ease: "expo.out" },
+          2.6
+        );
+      }
       if (buildingEl) {
         tl.to(
           buildingEl,
@@ -309,18 +313,33 @@ export function HeroZunarIntro() {
       if (tagEl) {
         tl.to(tagEl, { y: 0, opacity: 1, duration: 0.85, ease: "power3.out" }, 2.74);
       }
-      tl.to(
-        sideItems,
-        { y: 0, opacity: 1, duration: 0.85, stagger: 0.08, ease: "power3.out" },
-        2.82
-      );
+      if (sideItems.length) {
+        tl.to(
+          sideItems,
+          { y: 0, opacity: 1, duration: 0.85, stagger: 0.08, ease: "power3.out" },
+          2.82
+        );
+      }
 
       bindScrollAndPointerParallax();
     }, hero);
 
     // Failsafe: never leave hero content hidden if intro stalls (slow network)
     const failsafe = window.setTimeout(() => {
+      if (hasPlayedIntroThisSession) return;
       hasPlayedIntroThisSession = true;
+      hero.classList.remove("hero-intro-pending");
+      gsap.set(portal, {
+        clearProps:
+          "position,left,top,right,bottom,width,height,transform,borderRadius,opacity",
+      });
+      if (loader) gsap.set(loader, { display: "none" });
+      const flashEls = [
+        flash1Ref.current,
+        flash2Ref.current,
+        flash3Ref.current,
+      ].filter(Boolean) as HTMLElement[];
+      if (flashEls.length) gsap.set(flashEls, { display: "none" });
       setIntroDone(true);
       gsap.set(
         hero.querySelectorAll(
@@ -329,7 +348,7 @@ export function HeroZunarIntro() {
         { opacity: 1, y: 0, yPercent: 0 }
       );
       startScroll();
-    }, 4500);
+    }, 4800);
 
     return () => {
       window.clearTimeout(failsafe);
